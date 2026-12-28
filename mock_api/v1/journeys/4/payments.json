@@ -1,8 +1,12 @@
 {
-  "programId": 4,
-  "totalAmount": 32900000,
-  "discountAmount": 0,
-  "paidAmount": 0,
-  "dueAmount": 32900000,
-  "history": []
+  "message": "Ringkasan pembayaran",
+  "error": null,
+  "data": {
+    "programId": 4,
+    "totalAmount": 32900000,
+    "discountAmount": 0,
+    "paidAmount": 0,
+    "dueAmount": 32900000,
+    "history": []
+  }
 }

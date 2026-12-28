@@ -1,23 +1,33 @@
-[
-  {
-    "code": "RAMADHAN1JT",
-    "title": "Ramadan lebih hemat",
-    "discountAmount": 1000000,
-    "programId": 1,
-    "active": true
-  },
-  {
-    "code": "TURKI750",
-    "title": "Umroh Plus Turki",
-    "discountAmount": 750000,
-    "programId": 2,
-    "active": true
-  },
-  {
-    "code": "KURBAN500",
-    "title": "Tema Kurban",
-    "discountAmount": 500000,
-    "programId": 4,
-    "active": true
+{
+  "message": "Daftar promo aktif",
+  "error": null,
+  "data": [
+    {
+      "code": "RAMADHAN1JT",
+      "title": "Ramadan lebih hemat",
+      "discountAmount": 1000000,
+      "programId": 1,
+      "active": true
+    },
+    {
+      "code": "TURKI750",
+      "title": "Umroh Plus Turki",
+      "discountAmount": 750000,
+      "programId": 2,
+      "active": true
+    },
+    {
+      "code": "KURBAN500",
+      "title": "Tema Kurban",
+      "discountAmount": 500000,
+      "programId": 4,
+      "active": true
+    }
+  ],
+  "pagination": {
+    "current_page": 1,
+    "per_page": 20,
+    "total_items": 3,
+    "total_pages": 1
   }
-]
+}

@@ -3,93 +3,62 @@
 const fs = require('fs');
 const path = require('path');
 const { createInitialData } = require('./data/seed');
+const {
+  buildEnvelope,
+  buildPagination,
+  toProgramSummary,
+  getDocsForProgram,
+  getChecklistForProgram,
+  getPaymentOverview,
+  getReadiness,
+  getLiveSession,
+  buildIdCard,
+  buildJourneyDetail,
+  buildTransactionSummary,
+  buildMutowifDashboard
+} = require('./helpers/response');
 
 const db = createInitialData();
 const outRoot = path.join(__dirname, 'v1');
 
-function writeJson(relPath, payload) {
+function writeEnvelope(relPath, message, data, isList = false) {
+  const pagination = isList && Array.isArray(data)
+    ? buildPagination(data.length, 1, Math.max(20, data.length))
+    : undefined;
+  const payload = buildEnvelope(message, data, pagination);
   const fullPath = path.join(outRoot, relPath);
   fs.mkdirSync(path.dirname(fullPath), { recursive: true });
   fs.writeFileSync(fullPath, JSON.stringify(payload, null, 2) + '\n');
 }
 
-function toProgramSummary(p) {
-  return {
-    id: p.id,
-    travelId: p.travelId,
-    type: p.type,
-    name: p.name,
-    departureDate: p.departureDate,
-    departureLabel: p.departureLabel,
-    durationDays: p.durationDays,
-    priceAmount: p.priceAmount,
-    slotsRemaining: p.slotsRemaining,
-    slotsLabel: p.slotsLabel,
-    images: p.images
-  };
-}
-
-function getDocs(programId) {
-  return db.docsByProgram[programId] || db.docsByProgram[1].map((d) => ({
-    ...d,
-    status: d.selfUpload ? 'pending' : 'processing'
-  }));
-}
-
-function getChecklist(programId) {
-  const travelList = db.travelChecklists[programId] || [
-    { id: `trv-${programId}-1`, label: 'Bukti ikut manasik program', source: 'Travel', completed: false }
-  ];
-  return [...db.generalChecklist, ...travelList];
-}
-
-function getPaymentOverview(programId) {
-  const program = db.programs.find((p) => p.id === programId);
-  const history = db.paymentsByProgram[programId] || [];
-  const promoCode = db.appliedPromoByProgram[programId];
-  const promo = db.promos.find((x) => x.code === promoCode && x.programId === programId && x.active);
-  const discountAmount = promo ? promo.discountAmount : 0;
-  const totalAmount = program ? program.priceAmount : 0;
-  const paidAmount = history.reduce((sum, item) => sum + item.amount, 0);
-  const dueAmount = Math.max(0, totalAmount - discountAmount - paidAmount);
-  return { programId, totalAmount, discountAmount, paidAmount, dueAmount, history };
-}
-
-function getReadiness(programId) {
-  const docs = getDocs(programId);
-  const docsDone = docs.filter((d) => d.status === 'uploaded' || d.status === 'verified').length;
-  const checklist = getChecklist(programId);
-  const checklistDone = checklist.filter((c) => c.completed).length;
-  const payment = getPaymentOverview(programId);
-  const netCost = Math.max(0, payment.totalAmount - payment.discountAmount);
-  const paymentRatio = netCost > 0 ? Math.min(1, Number((payment.paidAmount / netCost).toFixed(2))) : 1;
-  const overallPercent = Math.round(
-    ((docsDone / docs.length) * 0.35 + (checklistDone / checklist.length) * 0.35 + paymentRatio * 0.30) * 100
-  );
-  return { overallPercent, docsDone, docsTotal: docs.length, checklistDone, checklistTotal: checklist.length, paymentRatio };
-}
-
 // Auth & Content
-writeJson('auth/me-jamaah.json', db.users.jamaah);
-writeJson('auth/me-mutowif.json', db.users.mutowif);
-writeJson('home/banners.json', db.banners);
-writeJson('promos.json', db.promos);
-writeJson('articles.json', db.articles);
-writeJson('announcements/latest.json', db.announcement);
+writeEnvelope('auth/me-jamaah.json', 'Profil pengguna', db.users.jamaah);
+writeEnvelope('auth/me-mutowif.json', 'Profil pengguna', db.users.mutowif);
+writeEnvelope('home/banners.json', 'Daftar banner beranda', db.banners, true);
+
+const flashSale = db.flashSaleItems.map((item) => {
+  const p = db.programs.find((x) => x.id === item.programId);
+  return p ? { ...item, program: toProgramSummary(p) } : null;
+}).filter(Boolean);
+writeEnvelope('home/flash-sale.json', 'Daftar program flash sale', flashSale, true);
+
+writeEnvelope('promos.json', 'Daftar promo aktif', db.promos, true);
+writeEnvelope('articles.json', 'Daftar artikel', db.articles, true);
+writeEnvelope('announcements/latest.json', 'Pengumuman terbaru', db.announcement);
 
 // Travels
-writeJson('travels.json', db.travels);
+writeEnvelope('travels.json', 'Daftar travel penyelenggara', db.travels, true);
 db.travels.forEach((travel) => {
   const programs = db.programs.filter((p) => p.travelId === travel.id).map(toProgramSummary);
-  writeJson(`travels/${travel.id}.json`, { travel, programs });
+  writeEnvelope(`travels/${travel.id}.json`, 'Detail travel', { travel, programs });
 });
 
 // Programs
-writeJson('programs.json', db.programs.map(toProgramSummary));
+writeEnvelope('programs.json', 'Daftar program', db.programs.map(toProgramSummary), true);
 db.programs.forEach((p) => {
   const travel = db.travels.find((t) => t.id === p.travelId) || db.travels[0];
   const isEnrolled = db.enrolledProgramIds.includes(p.id);
-  writeJson(`programs/${p.id}.json`, {
+  writeEnvelope(`programs/${p.id}.json`, 'Detail program', {
     ...toProgramSummary(p),
     description: p.description,
     facilities: p.facilities,
@@ -99,10 +68,12 @@ db.programs.forEach((p) => {
     jamaahFeatures: db.jamaahFeatures.map((f) => ({ ...f, unlocked: isEnrolled })),
     isEnrolled
   });
+  const reviews = db.reviewsByProgram[p.id] || db.reviewsByProgram[1] || [];
+  writeEnvelope(`programs/${p.id}/reviews.json`, 'Ulasan alumni program', reviews, true);
 });
 
 // Journeys
-writeJson('journeys.json', db.enrolledProgramIds.map((id) => {
+const journeys = db.enrolledProgramIds.map((id) => {
   const p = db.programs.find((x) => x.id === id);
   const t = db.travels.find((x) => x.id === p.travelId) || db.travels[0];
   return {
@@ -113,72 +84,35 @@ writeJson('journeys.json', db.enrolledProgramIds.map((id) => {
     imageUrl: p.images[0],
     travelName: t.name,
     mutowifName: p.mutowif.name,
-    readinessPercent: getReadiness(p.id).overallPercent
+    readinessPercent: getReadiness(db, p.id).overallPercent
   };
-}));
+});
+writeEnvelope('journeys.json', 'Daftar perjalanan saya', journeys, true);
 
 db.programs.forEach((p) => {
-  const travel = db.travels.find((t) => t.id === p.travelId) || db.travels[0];
-  const jamaahCode = `SFR-2027-0${p.id}4`;
-  writeJson(`journeys/${p.id}.json`, {
-    program: toProgramSummary(p),
-    travel,
-    mutowif: p.mutowif,
-    logistics: p.logistics,
-    readiness: getReadiness(p.id),
-    announcement: db.announcement,
-    paymentSummary: getPaymentOverview(p.id),
-    liveSession: db.liveSessions[p.id] || { programId: p.id, isOpen: false, roomCode: `LIVE-SFR-${p.id}`, hostName: p.mutowif.name, updatedAt: '2026-12-28T01:00:00Z' },
-    sosStatus: { programId: p.id, active: false, meetingPoint: p.logistics.meetingPoint, updatedAt: null }
-  });
-  writeJson(`journeys/${p.id}/id-card.json`, {
-    jamaahCode,
-    jamaahName: db.users.jamaah.name,
-    programName: p.name,
-    programType: p.type,
-    departureLabel: p.departureLabel,
-    kloter: p.logistics.kloter,
-    bus: p.logistics.bus,
-    mutowifName: p.mutowif.name,
-    hotelMakkah: p.logistics.hotelMakkah,
-    hotelMadinah: p.logistics.hotelMadinah,
-    travelName: travel.name,
-    emergencyPhone: travel.phone,
-    meetingPoint: p.logistics.meetingPoint,
-    qrPayload: `goumroh://jamaah/${jamaahCode}?kloter=${encodeURIComponent(p.logistics.kloter)}`
-  });
-  writeJson(`journeys/${p.id}/docs.json`, getDocs(p.id));
-  writeJson(`journeys/${p.id}/logistics.json`, p.logistics);
-  writeJson(`journeys/${p.id}/checklist.json`, getChecklist(p.id));
-  writeJson(`journeys/${p.id}/rundown.json`, db.rundownsByProgram[p.id] || db.rundownsByProgram[1]);
-  writeJson(`journeys/${p.id}/payments.json`, getPaymentOverview(p.id));
+  writeEnvelope(`journeys/${p.id}.json`, 'Detail perjalanan', buildJourneyDetail(db, p.id));
+  writeEnvelope(`journeys/${p.id}/id-card.json`, 'Kartu jamaah digital', buildIdCard(db, p.id));
+  writeEnvelope(`journeys/${p.id}/docs.json`, 'Daftar dokumen perjalanan', getDocsForProgram(db, p.id), true);
+  writeEnvelope(`journeys/${p.id}/logistics.json`, 'Informasi penerbangan & hotel', p.logistics);
+  writeEnvelope(`journeys/${p.id}/checklist.json`, 'Checklist persiapan', getChecklistForProgram(db, p.id), true);
+  writeEnvelope(`journeys/${p.id}/rundown.json`, 'Rundown perjalanan', db.rundownsByProgram[p.id] || db.rundownsByProgram[1], true);
+  writeEnvelope(`journeys/${p.id}/payments.json`, 'Ringkasan pembayaran', getPaymentOverview(db, p.id));
 });
 
-// Payments, Finance, Worship, Mutowif
-writeJson('payments/banks.json', db.banks);
+// Payments, Finance, Worship, Mutowif, Live
+writeEnvelope('payments/banks.json', 'Daftar bank pembayaran', db.banks, true);
 ['jamaah', 'mutowif'].forEach((scope) => {
-  const list = db.transactions[scope];
-  const totalIn = list.filter((x) => x.kind === 'in').reduce((s, x) => s + x.amount, 0);
-  const totalOut = list.filter((x) => x.kind === 'out').reduce((s, x) => s + x.amount, 0);
-  writeJson(`finance/transactions-${scope}.json`, { scope, balance: totalIn - totalOut, totalIn, totalOut, transactions: list });
+  writeEnvelope(`finance/transactions-${scope}.json`, 'Ringkasan transaksi', buildTransactionSummary(db, scope));
 });
-writeJson('finance/savings.json', db.savings);
-writeJson('worship/guides.json', db.worshipGuides);
-writeJson('worship/prayers.json', db.prayers);
+writeEnvelope('finance/savings.json', 'Daftar target tabungan', db.savings, true);
+writeEnvelope('worship/guides.json', 'Panduan tuntunan umroh', db.worshipGuides, true);
+writeEnvelope('worship/prayers.json', 'Kumpulan doa pilihan', db.prayers, true);
 
 const assigned = db.programs.filter((p) => p.mutowif.name === db.users.mutowif.name);
-const members = db.groupMembers[1] || [];
-writeJson('mutowif/dashboard.json', {
-  mutowif: db.users.mutowif,
-  nextProgram: assigned[0] ? toProgramSummary(assigned[0]) : null,
-  assignedCount: assigned.length,
-  incompleteMembersCount: members.filter((m) => Object.values(m.docs).some((ok) => !ok)).length,
-  pendingTasksCount: db.mutowifTasks.filter((t) => !t.completed).length,
-  announcement: db.announcement
-});
-writeJson('mutowif/schedules.json', assigned.map(toProgramSummary));
-writeJson('mutowif/groups/1/members.json', members);
-writeJson('mutowif/tasks.json', db.mutowifTasks);
-writeJson('live-sessions/1.json', db.liveSessions[1]);
+writeEnvelope('mutowif/dashboard.json', 'Dashboard Mutowif', buildMutowifDashboard(db));
+writeEnvelope('mutowif/schedules.json', 'Jadwal penugasan Mutowif', assigned.map(toProgramSummary), true);
+writeEnvelope('mutowif/groups/1/members.json', 'Daftar jamaah rombongan', db.groupMembers[1] || [], true);
+writeEnvelope('mutowif/tasks.json', 'Daftar tugas Mutowif', db.mutowifTasks, true);
+writeEnvelope('live-sessions/1.json', 'Status sesi live', getLiveSession(db, 1));
 
-console.log('Generated static mock JSON snapshots in demo/mock_api/v1/');
+console.log('Generated enveloped static mock JSON snapshots in demo/mock_api/v1/');

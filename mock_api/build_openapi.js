@@ -5,7 +5,19 @@ const path = require('path');
 
 const ref = (name) => ({ $ref: `#/components/schemas/${name}` });
 const jsonContent = (schema) => ({ 'application/json': { schema } });
-const okResp = (description, schema) => ({ description, content: jsonContent(schema) });
+const okResp = (description, schema, isList = false) => ({
+  description,
+  content: jsonContent({
+    type: 'object',
+    required: ['message', 'error', 'data'],
+    properties: {
+      message: { type: 'string' },
+      error: { type: 'string', nullable: true },
+      data: schema,
+      ...(isList ? { pagination: ref('PaginationMeta') } : {})
+    }
+  })
+});
 
 const openapiSpec = {
   openapi: '3.0.3',
@@ -63,6 +75,31 @@ const openapiSpec = {
         summary: 'Perbarui profil pengguna aktif',
         requestBody: { required: true, content: jsonContent(ref('UpdateProfileRequest')) },
         responses: { '200': okResp('Profil diperbarui', ref('UserProfile')) }
+      }
+    },
+    '/api/v1/auth/refresh': {
+      post: {
+        tags: ['Auth'],
+        operationId: 'refreshToken',
+        summary: 'Perbarui access token menggunakan refresh token',
+        requestBody: { required: true, content: jsonContent({ type: 'object', properties: { refreshToken: { type: 'string' } } }) },
+        responses: { '200': okResp('Token diperbarui', { type: 'object', properties: { accessToken: { type: 'string' }, refreshToken: { type: 'string' } } }) }
+      }
+    },
+    '/api/v1/auth/logout': {
+      post: {
+        tags: ['Auth'],
+        operationId: 'logout',
+        summary: 'Keluar dari sesi aktif',
+        responses: { '200': okResp('Berhasil keluar', { type: 'object', properties: { loggedOut: { type: 'boolean' } } }) }
+      }
+    },
+    '/api/v1/home/flash-sale': {
+      get: {
+        tags: ['Content'],
+        operationId: 'getFlashSale',
+        summary: 'Daftar program flash sale beranda',
+        responses: { '200': okResp('Daftar flash sale', { type: 'array', items: { type: 'object' } }, true) }
       }
     },
     '/api/v1/home/banners': {
@@ -136,6 +173,15 @@ const openapiSpec = {
         responses: { '200': okResp('Detail program', ref('ProgramDetail')) }
       }
     },
+    '/api/v1/programs/{programId}/reviews': {
+      get: {
+        tags: ['Programs'],
+        operationId: 'getProgramReviews',
+        summary: 'Ulasan alumni untuk program tertentu',
+        parameters: [{ name: 'programId', in: 'path', required: true, schema: { type: 'integer' } }],
+        responses: { '200': okResp('Ulasan alumni', { type: 'array', items: { type: 'object' } }, true) }
+      }
+    },
     '/api/v1/journeys': {
       get: {
         tags: ['Journeys'],
@@ -191,6 +237,18 @@ const openapiSpec = {
         ],
         requestBody: { required: true, content: jsonContent(ref('UpdateDocRequest')) },
         responses: { '200': okResp('Dokumen diperbarui', ref('JourneyDocument')) }
+      }
+    },
+    '/api/v1/journeys/{programId}/docs/{docKey}/upload': {
+      post: {
+        tags: ['Journeys'],
+        operationId: 'uploadJourneyDoc',
+        summary: 'Unggah berkas dokumen perjalanan (simulasi)',
+        parameters: [
+          { name: 'programId', in: 'path', required: true, schema: { type: 'integer' } },
+          { name: 'docKey', in: 'path', required: true, schema: { type: 'string' } }
+        ],
+        responses: { '200': okResp('Dokumen diunggah', ref('JourneyDocument')) }
       }
     },
     '/api/v1/journeys/{programId}/logistics': {
@@ -299,6 +357,33 @@ const openapiSpec = {
         responses: { '201': okResp('Target tabungan dibuat', ref('SavingGoal')) }
       }
     },
+    '/api/v1/finance/transactions/{txId}': {
+      delete: {
+        tags: ['Finance'],
+        operationId: 'deleteTransaction',
+        summary: 'Hapus transaksi (undo catatan struk)',
+        parameters: [{ name: 'txId', in: 'path', required: true, schema: { type: 'string' } }],
+        responses: { '200': okResp('Transaksi dihapus', ref('TransactionItem')) }
+      }
+    },
+    '/api/v1/finance/receipts/scan': {
+      post: {
+        tags: ['Finance'],
+        operationId: 'scanReceipt',
+        summary: 'Simulasi OCR foto struk pengeluaran',
+        responses: { '201': okResp('Struk dipindai', ref('TransactionItem')) }
+      }
+    },
+    '/api/v1/finance/savings/{savingId}/topup': {
+      post: {
+        tags: ['Finance'],
+        operationId: 'topupSaving',
+        summary: 'Tambahkan nominal ke target tabungan',
+        parameters: [{ name: 'savingId', in: 'path', required: true, schema: { type: 'string' } }],
+        requestBody: { required: true, content: jsonContent({ type: 'object', properties: { amount: { type: 'number' } } }) },
+        responses: { '200': okResp('Tabungan ditambahkan', ref('SavingGoal')) }
+      }
+    },
     '/api/v1/worship/guides': {
       get: {
         tags: ['Worship'],
@@ -338,6 +423,19 @@ const openapiSpec = {
         summary: 'Daftar jamaah pada rombongan keberangkatan',
         parameters: [{ name: 'programId', in: 'path', required: true, schema: { type: 'integer' } }],
         responses: { '200': okResp('Daftar jamaah', { type: 'array', items: ref('GroupMember') }) }
+      }
+    },
+    '/api/v1/mutowif/groups/{programId}/members/{memberId}/docs': {
+      patch: {
+        tags: ['Mutowif'],
+        operationId: 'updateMemberDocs',
+        summary: 'Perbarui status verifikasi dokumen jamaah oleh Mutowif',
+        parameters: [
+          { name: 'programId', in: 'path', required: true, schema: { type: 'integer' } },
+          { name: 'memberId', in: 'path', required: true, schema: { type: 'string' } }
+        ],
+        requestBody: { required: true, content: jsonContent({ type: 'object', properties: { docs: { type: 'object', additionalProperties: { type: 'boolean' } } } }) },
+        responses: { '200': okResp('Dokumen jamaah diperbarui', ref('GroupMember')) }
       }
     },
     '/api/v1/mutowif/tasks': {
@@ -863,6 +961,16 @@ const openapiSpec = {
           incompleteMembersCount: { type: 'integer' },
           pendingTasksCount: { type: 'integer' },
           announcement: ref('Announcement')
+        }
+      },
+      PaginationMeta: {
+        type: 'object',
+        required: ['current_page', 'per_page', 'total_items', 'total_pages'],
+        properties: {
+          current_page: { type: 'integer' },
+          per_page: { type: 'integer' },
+          total_items: { type: 'integer' },
+          total_pages: { type: 'integer' }
         }
       },
       LiveSessionStatus: {

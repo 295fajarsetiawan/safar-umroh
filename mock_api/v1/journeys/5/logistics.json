@@ -1,0 +1,18 @@
+{
+  "message": "Informasi penerbangan & hotel",
+  "error": null,
+  "data": {
+    "kloter": "Kloter HPM-REG-06",
+    "bus": "Bus 02 · Reguler Madinah",
+    "airline": "Lion Air Direct",
+    "flightOut": "JT 110 · CGK → MED",
+    "flightBack": "JT 111 · JED → CGK",
+    "baggage": "25 kg bagasi + 7 kg kabin",
+    "hotelMakkah": "Emaar Grand Hotel (★4)",
+    "hotelMakkahDist": "±450 m ke Masjidil Haram",
+    "hotelMadinah": "Concorde Dar Al Khair (★4)",
+    "hotelMadinahDist": "±200 m ke Masjid Nabawi",
+    "roomType": "Quad / 4 jamaah per kamar",
+    "meetingPoint": "Lobi Utama Hotel & Gate 25 Nabawi"
+  }
+}

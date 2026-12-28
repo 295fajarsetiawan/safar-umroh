@@ -1,90 +1,94 @@
 {
-  "program": {
-    "id": 4,
-    "travelId": "safar",
-    "type": "Umroh",
-    "name": "Umroh Tema Kurban",
-    "departureDate": "2027-06-20",
-    "departureLabel": "20 Jun 2027",
-    "durationDays": 11,
-    "priceAmount": 32900000,
-    "slotsRemaining": 10,
-    "slotsLabel": "Sisa 10 kursi",
-    "images": [
-      "/assets/makkah.jpg",
-      "/assets/mina.jpg"
-    ]
-  },
-  "travel": {
-    "id": "safar",
-    "name": "Safar Amanah Tour & Travel",
-    "initial": "SA",
-    "city": "Jakarta Selatan",
-    "license": "PPIU Kemenag No. U.148/2024",
-    "rating": 4.9,
-    "departuresCount": 1240,
-    "sinceYear": 2018,
-    "phone": "021-5550-1448",
-    "summary": "Penyelenggara Umroh & Haji Khusus dengan fokus pendampingan ibadah yang tenang, transparan, dan terintegrasi aplikasi jamaah.",
-    "highlights": [
-      "Pendampingan Mutowif bersertifikat & sesi live audio/video",
-      "Update dokumen, visa, dan jadwal keberangkatan langsung di aplikasi",
-      "Hotel dekat Masjidil Haram & Masjid Nabawi sesuai ketentuan paket",
-      "Tim layanan jamaah 24 jam selama berada di Tanah Suci"
-    ]
-  },
-  "mutowif": {
-    "id": "mtw-1",
-    "name": "Ustadz Ahmad Fadli",
-    "role": "Mutowif utama",
-    "initial": "AF"
-  },
-  "logistics": {
-    "kloter": "Kloter SFR-KRB-02",
-    "bus": "Bus 03 · Rombongan Kurban",
-    "airline": "Saudia Airlines",
-    "flightOut": "SV 819 · CGK → JED",
-    "flightBack": "SV 818 · MED → CGK",
-    "baggage": "30 kg bagasi + 7 kg kabin",
-    "hotelMakkah": "Makkah Towers (★5)",
-    "hotelMakkahDist": "±180 m ke Masjidil Haram",
-    "hotelMadinah": "Dallah Taibah Hotel (★4)",
-    "hotelMadinahDist": "±140 m ke Masjid Nabawi",
-    "roomType": "Quad / 4 jamaah per kamar",
-    "meetingPoint": "Lobi Hotel & Pintu Marwah"
-  },
-  "readiness": {
-    "overallPercent": 15,
-    "docsDone": 0,
-    "docsTotal": 6,
-    "checklistDone": 3,
-    "checklistTotal": 7,
-    "paymentRatio": 0
-  },
-  "announcement": {
-    "id": "ann-1",
-    "message": "Manasik akbar rombongan Februari dilaksanakan 7 hari sebelum keberangkatan. Pastikan paspor sudah diunggah.",
-    "updatedAt": "2026-12-28T01:00:00Z"
-  },
-  "paymentSummary": {
-    "programId": 4,
-    "totalAmount": 32900000,
-    "discountAmount": 0,
-    "paidAmount": 0,
-    "dueAmount": 32900000,
-    "history": []
-  },
-  "liveSession": {
-    "programId": 4,
-    "isOpen": false,
-    "roomCode": "LIVE-SFR-4",
-    "hostName": "Ustadz Ahmad Fadli",
-    "updatedAt": "2026-12-28T01:00:00Z"
-  },
-  "sosStatus": {
-    "programId": 4,
-    "active": false,
-    "meetingPoint": "Lobi Hotel & Pintu Marwah",
-    "updatedAt": null
+  "message": "Detail perjalanan",
+  "error": null,
+  "data": {
+    "program": {
+      "id": 4,
+      "travelId": "safar",
+      "type": "Umroh",
+      "name": "Umroh Tema Kurban",
+      "departureDate": "2027-06-20",
+      "departureLabel": "20 Jun 2027",
+      "durationDays": 11,
+      "priceAmount": 32900000,
+      "slotsRemaining": 10,
+      "slotsLabel": "Sisa 10 kursi",
+      "images": [
+        "/assets/makkah.jpg",
+        "/assets/mina.jpg"
+      ]
+    },
+    "travel": {
+      "id": "safar",
+      "name": "Safar Amanah Tour & Travel",
+      "initial": "SA",
+      "city": "Jakarta Selatan",
+      "license": "PPIU Kemenag No. U.148/2024",
+      "rating": 4.9,
+      "departuresCount": 1240,
+      "sinceYear": 2018,
+      "phone": "021-5550-1448",
+      "summary": "Penyelenggara Umroh & Haji Khusus dengan fokus pendampingan ibadah yang tenang, transparan, dan terintegrasi aplikasi jamaah.",
+      "highlights": [
+        "Pendampingan Mutowif bersertifikat & sesi live audio/video",
+        "Update dokumen, visa, dan jadwal keberangkatan langsung di aplikasi",
+        "Hotel dekat Masjidil Haram & Masjid Nabawi sesuai ketentuan paket",
+        "Tim layanan jamaah 24 jam selama berada di Tanah Suci"
+      ]
+    },
+    "mutowif": {
+      "id": "mtw-1",
+      "name": "Ustadz Ahmad Fadli",
+      "role": "Mutowif utama",
+      "initial": "AF"
+    },
+    "logistics": {
+      "kloter": "Kloter SFR-KRB-02",
+      "bus": "Bus 03 · Rombongan Kurban",
+      "airline": "Saudia Airlines",
+      "flightOut": "SV 819 · CGK → JED",
+      "flightBack": "SV 818 · MED → CGK",
+      "baggage": "30 kg bagasi + 7 kg kabin",
+      "hotelMakkah": "Makkah Towers (★5)",
+      "hotelMakkahDist": "±180 m ke Masjidil Haram",
+      "hotelMadinah": "Dallah Taibah Hotel (★4)",
+      "hotelMadinahDist": "±140 m ke Masjid Nabawi",
+      "roomType": "Quad / 4 jamaah per kamar",
+      "meetingPoint": "Lobi Hotel & Pintu Marwah"
+    },
+    "readiness": {
+      "overallPercent": 13,
+      "docsDone": 0,
+      "docsTotal": 6,
+      "checklistDone": 3,
+      "checklistTotal": 8,
+      "paymentRatio": 0
+    },
+    "announcement": {
+      "id": "ann-1",
+      "message": "Manasik akbar rombongan Februari dilaksanakan 7 hari sebelum keberangkatan. Pastikan paspor sudah diunggah.",
+      "updatedAt": "2026-12-28T01:00:00Z"
+    },
+    "paymentSummary": {
+      "programId": 4,
+      "totalAmount": 32900000,
+      "discountAmount": 0,
+      "paidAmount": 0,
+      "dueAmount": 32900000,
+      "history": []
+    },
+    "liveSession": {
+      "programId": 4,
+      "isOpen": false,
+      "roomCode": "LIVE-SFR-4",
+      "hostName": "Ustadz Ahmad Fadli",
+      "updatedAt": "2026-12-28T01:00:00Z"
+    },
+    "sosStatus": {
+      "programId": 4,
+      "active": false,
+      "meetingPoint": "Lobi Hotel & Pintu Marwah",
+      "updatedAt": null
+    }
   }
 }

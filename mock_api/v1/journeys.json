@@ -1,12 +1,22 @@
-[
-  {
-    "programId": 1,
-    "programName": "Umroh Ramadhan 1448 H",
-    "departureLabel": "18 Feb 2027",
-    "durationDays": 12,
-    "imageUrl": "/assets/makkah.jpg",
-    "travelName": "Safar Amanah Tour & Travel",
-    "mutowifName": "Ustadz Ahmad Fadli",
-    "readinessPercent": 35
+{
+  "message": "Daftar perjalanan saya",
+  "error": null,
+  "data": [
+    {
+      "programId": 1,
+      "programName": "Umroh Ramadhan 1448 H",
+      "departureLabel": "18 Feb 2027",
+      "durationDays": 12,
+      "imageUrl": "/assets/makkah.jpg",
+      "travelName": "Safar Amanah Tour & Travel",
+      "mutowifName": "Ustadz Ahmad Fadli",
+      "readinessPercent": 35
+    }
+  ],
+  "pagination": {
+    "current_page": 1,
+    "per_page": 20,
+    "total_items": 1,
+    "total_pages": 1
   }
-]
+}

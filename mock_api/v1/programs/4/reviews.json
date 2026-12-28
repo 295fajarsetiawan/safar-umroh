@@ -1,0 +1,26 @@
+{
+  "message": "Ulasan alumni program",
+  "error": null,
+  "data": [
+    {
+      "id": "rev-1",
+      "author": "Rina A.",
+      "rating": 5,
+      "period": "Alumni · 2026",
+      "comment": "Informasi jadwal mudah diikuti dan pendampingan Mutowif sangat membantu persiapan."
+    },
+    {
+      "id": "rev-2",
+      "author": "Yusuf M.",
+      "rating": 5,
+      "period": "Alumni · 2026",
+      "comment": "Checklist, kartu jamaah digital, dan info hotel membuat perjalanan jauh lebih tenang."
+    }
+  ],
+  "pagination": {
+    "current_page": 1,
+    "per_page": 20,
+    "total_items": 2,
+    "total_pages": 1
+  }
+}

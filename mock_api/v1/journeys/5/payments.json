@@ -1,0 +1,12 @@
+{
+  "message": "Ringkasan pembayaran",
+  "error": null,
+  "data": {
+    "programId": 5,
+    "totalAmount": 29900000,
+    "discountAmount": 0,
+    "paidAmount": 0,
+    "dueAmount": 29900000,
+    "history": []
+  }
+}

@@ -1,16 +1,20 @@
 {
-  "jamaahCode": "SFR-2027-014",
-  "jamaahName": "Jamaah Safar",
-  "programName": "Umroh Ramadhan 1448 H",
-  "programType": "Umroh",
-  "departureLabel": "18 Feb 2027",
-  "kloter": "Kloter SFR-RMD-01",
-  "bus": "Bus 02 · Rombongan A",
-  "mutowifName": "Ustadz Ahmad Fadli",
-  "hotelMakkah": "Pullman Zamzam Makkah (★5)",
-  "hotelMadinah": "Anwar Al Madinah Mövenpick (★5)",
-  "travelName": "Safar Amanah Tour & Travel",
-  "emergencyPhone": "021-5550-1448",
-  "meetingPoint": "Lobi Utama Hotel & Pintu King Fahd (Gate 79)",
-  "qrPayload": "goumroh://jamaah/SFR-2027-014?kloter=Kloter%20SFR-RMD-01"
+  "message": "Kartu jamaah digital",
+  "error": null,
+  "data": {
+    "jamaahCode": "SFR-2027-014",
+    "jamaahName": "Jamaah Safar",
+    "programName": "Umroh Ramadhan 1448 H",
+    "programType": "Umroh",
+    "departureLabel": "18 Feb 2027",
+    "kloter": "Kloter SFR-RMD-01",
+    "bus": "Bus 02 · Rombongan A",
+    "mutowifName": "Ustadz Ahmad Fadli",
+    "hotelMakkah": "Pullman Zamzam Makkah (★5)",
+    "hotelMadinah": "Anwar Al Madinah Mövenpick (★5)",
+    "travelName": "Safar Amanah Tour & Travel",
+    "emergencyPhone": "021-5550-1448",
+    "meetingPoint": "Lobi Utama Hotel & Pintu King Fahd (Gate 79)",
+    "qrPayload": "goumroh://jamaah/SFR-2027-014?kloter=Kloter%20SFR-RMD-01"
+  }
 }

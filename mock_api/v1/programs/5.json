@@ -1,0 +1,124 @@
+{
+  "message": "Detail program",
+  "error": null,
+  "data": {
+    "id": 5,
+    "travelId": "haramain",
+    "type": "Umroh",
+    "name": "Umroh Reguler Madinah",
+    "departureDate": "2027-08-08",
+    "departureLabel": "8 Agu 2027",
+    "durationDays": 10,
+    "priceAmount": 29900000,
+    "slotsRemaining": 15,
+    "slotsLabel": "Sisa 15 kursi",
+    "images": [
+      "/assets/madinah.jpg",
+      "/assets/makkah.jpg"
+    ],
+    "description": "Perjalanan Umroh Reguler dengan jadwal nyaman, mengawali ibadah di Madinah dan bimbingan Mutowif sepanjang perjalanan.",
+    "facilities": [
+      "Tiket penerbangan PP & bagasi 25 kg",
+      "Hotel bintang 4 dekat Masjidil Haram & Nabawi",
+      "Transportasi bus AC & makan 3x sehari",
+      "Pendamping Mutowif & manasik"
+    ],
+    "travel": {
+      "id": "haramain",
+      "name": "Al-Haramain Premier Travel",
+      "initial": "HP",
+      "city": "Bandung",
+      "license": "PPIU Kemenag No. U.292/2023",
+      "rating": 4.8,
+      "departuresCount": 890,
+      "sinceYear": 2019,
+      "phone": "022-5550-2027",
+      "summary": "Spesialis perjalanan Umroh Plus wisata halal mancanegara dan rombongan keluarga dengan itinerary terukur.",
+      "highlights": [
+        "Rute penerbangan langsung & transit nyaman bersama tour leader",
+        "Kartu jamaah digital & info hotel real-time untuk seluruh rombongan",
+        "Manasik hybrid online + offline sebelum hari keberangkatan",
+        "Transparansi cicilan dan riwayat pembayaran di aplikasi"
+      ]
+    },
+    "mutowif": {
+      "id": "mtw-2",
+      "name": "Ustadz Rafi Maulana",
+      "role": "Mutowif pendamping",
+      "initial": "RM"
+    },
+    "logistics": {
+      "kloter": "Kloter HPM-REG-06",
+      "bus": "Bus 02 · Reguler Madinah",
+      "airline": "Lion Air Direct",
+      "flightOut": "JT 110 · CGK → MED",
+      "flightBack": "JT 111 · JED → CGK",
+      "baggage": "25 kg bagasi + 7 kg kabin",
+      "hotelMakkah": "Emaar Grand Hotel (★4)",
+      "hotelMakkahDist": "±450 m ke Masjidil Haram",
+      "hotelMadinah": "Concorde Dar Al Khair (★4)",
+      "hotelMadinahDist": "±200 m ke Masjid Nabawi",
+      "roomType": "Quad / 4 jamaah per kamar",
+      "meetingPoint": "Lobi Utama Hotel & Gate 25 Nabawi"
+    },
+    "jamaahFeatures": [
+      {
+        "id": "eid",
+        "icon": "id_card",
+        "title": "Kartu Jamaah Digital (E-ID)",
+        "description": "Identitas kloter, nomor bus, hotel Makkah & Madinah, QR rombongan, dan kontak darurat.",
+        "unlocked": false
+      },
+      {
+        "id": "docs",
+        "icon": "description",
+        "title": "Tracker Dokumen & Visa",
+        "description": "Pantau kelengkapan KTP, Paspor, Vaksin, Visa Umroh, hingga E-Tiket dalam satu layar.",
+        "unlocked": false
+      },
+      {
+        "id": "logistics",
+        "icon": "flight",
+        "title": "Info Penerbangan & Hotel",
+        "description": "Rincian maskapai, nomor flight, bagasi, lokasi hotel, dan estimasi jarak ke masjid.",
+        "unlocked": false
+      },
+      {
+        "id": "packing",
+        "icon": "checklist",
+        "title": "Checklist Persiapan Khusus",
+        "description": "Daftar perlengkapan umum ditambah checklist khusus dari travel penyelenggara.",
+        "unlocked": false
+      },
+      {
+        "id": "rundown",
+        "icon": "calendar",
+        "title": "Rundown Harian & Pengumuman",
+        "description": "Jadwal kegiatan harian, titik kumpul, serta pembaruan pengumuman langsung dari travel.",
+        "unlocked": false
+      },
+      {
+        "id": "live",
+        "icon": "live_tv",
+        "title": "Bimbingan Live Mutowif (WebRTC)",
+        "description": "Gabung sesi audio/video langsung bersama Mutowif saat manasik maupun di Tanah Suci.",
+        "unlocked": false
+      },
+      {
+        "id": "payment",
+        "icon": "payments",
+        "title": "Pembayaran Cicilan & Riwayat",
+        "description": "Bayar bertahap atau lunas, pantau potongan promo, dan simpan riwayat pembayaran.",
+        "unlocked": false
+      },
+      {
+        "id": "worship",
+        "icon": "mosque",
+        "title": "Panduan Ibadah & Tombol SOS",
+        "description": "Akses cepat Tuntunan, Doa, Al-Qur’an, serta tombol bantuan darurat ke Mutowif.",
+        "unlocked": false
+      }
+    ],
+    "isEnrolled": false
+  }
+}

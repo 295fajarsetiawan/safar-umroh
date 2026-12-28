@@ -1,38 +1,48 @@
-[
-  {
-    "id": "safar",
-    "name": "Safar Amanah Tour & Travel",
-    "initial": "SA",
-    "city": "Jakarta Selatan",
-    "license": "PPIU Kemenag No. U.148/2024",
-    "rating": 4.9,
-    "departuresCount": 1240,
-    "sinceYear": 2018,
-    "phone": "021-5550-1448",
-    "summary": "Penyelenggara Umroh & Haji Khusus dengan fokus pendampingan ibadah yang tenang, transparan, dan terintegrasi aplikasi jamaah.",
-    "highlights": [
-      "Pendampingan Mutowif bersertifikat & sesi live audio/video",
-      "Update dokumen, visa, dan jadwal keberangkatan langsung di aplikasi",
-      "Hotel dekat Masjidil Haram & Masjid Nabawi sesuai ketentuan paket",
-      "Tim layanan jamaah 24 jam selama berada di Tanah Suci"
-    ]
-  },
-  {
-    "id": "haramain",
-    "name": "Al-Haramain Premier Travel",
-    "initial": "HP",
-    "city": "Bandung",
-    "license": "PPIU Kemenag No. U.292/2023",
-    "rating": 4.8,
-    "departuresCount": 890,
-    "sinceYear": 2019,
-    "phone": "022-5550-2027",
-    "summary": "Spesialis perjalanan Umroh Plus wisata halal mancanegara dan rombongan keluarga dengan itinerary terukur.",
-    "highlights": [
-      "Rute penerbangan langsung & transit nyaman bersama tour leader",
-      "Kartu jamaah digital & info hotel real-time untuk seluruh rombongan",
-      "Manasik hybrid online + offline sebelum hari keberangkatan",
-      "Transparansi cicilan dan riwayat pembayaran di aplikasi"
-    ]
+{
+  "message": "Daftar travel penyelenggara",
+  "error": null,
+  "data": [
+    {
+      "id": "safar",
+      "name": "Safar Amanah Tour & Travel",
+      "initial": "SA",
+      "city": "Jakarta Selatan",
+      "license": "PPIU Kemenag No. U.148/2024",
+      "rating": 4.9,
+      "departuresCount": 1240,
+      "sinceYear": 2018,
+      "phone": "021-5550-1448",
+      "summary": "Penyelenggara Umroh & Haji Khusus dengan fokus pendampingan ibadah yang tenang, transparan, dan terintegrasi aplikasi jamaah.",
+      "highlights": [
+        "Pendampingan Mutowif bersertifikat & sesi live audio/video",
+        "Update dokumen, visa, dan jadwal keberangkatan langsung di aplikasi",
+        "Hotel dekat Masjidil Haram & Masjid Nabawi sesuai ketentuan paket",
+        "Tim layanan jamaah 24 jam selama berada di Tanah Suci"
+      ]
+    },
+    {
+      "id": "haramain",
+      "name": "Al-Haramain Premier Travel",
+      "initial": "HP",
+      "city": "Bandung",
+      "license": "PPIU Kemenag No. U.292/2023",
+      "rating": 4.8,
+      "departuresCount": 890,
+      "sinceYear": 2019,
+      "phone": "022-5550-2027",
+      "summary": "Spesialis perjalanan Umroh Plus wisata halal mancanegara dan rombongan keluarga dengan itinerary terukur.",
+      "highlights": [
+        "Rute penerbangan langsung & transit nyaman bersama tour leader",
+        "Kartu jamaah digital & info hotel real-time untuk seluruh rombongan",
+        "Manasik hybrid online + offline sebelum hari keberangkatan",
+        "Transparansi cicilan dan riwayat pembayaran di aplikasi"
+      ]
+    }
+  ],
+  "pagination": {
+    "current_page": 1,
+    "per_page": 20,
+    "total_items": 2,
+    "total_pages": 1
   }
-]
+}

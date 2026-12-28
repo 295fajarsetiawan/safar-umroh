@@ -1,120 +1,124 @@
 {
-  "id": 3,
-  "travelId": "safar",
-  "type": "Haji",
-  "name": "Haji Khusus 1448 H",
-  "departureDate": "2027-05-15",
-  "departureLabel": "Estimasi Mei 2027",
-  "durationDays": 26,
-  "priceAmount": 0,
-  "slotsRemaining": 6,
-  "slotsLabel": "Pendaftaran dibuka",
-  "images": [
-    "/assets/mina.jpg",
-    "/assets/makkah.jpg"
-  ],
-  "description": "Program Haji Khusus dengan pendampingan persiapan, perjalanan, maktab VIP, dan bimbingan ibadah intensif.",
-  "facilities": [
-    "Kuota resmi Haji Khusus & maktab VIP",
-    "Hotel bintang 5 ring 1 Makkah & Madinah",
-    "Bimbingan manasik intensif & Mutowif senior",
-    "Layanan kesehatan & tim operasional 24 jam"
-  ],
-  "travel": {
-    "id": "safar",
-    "name": "Safar Amanah Tour & Travel",
-    "initial": "SA",
-    "city": "Jakarta Selatan",
-    "license": "PPIU Kemenag No. U.148/2024",
-    "rating": 4.9,
-    "departuresCount": 1240,
-    "sinceYear": 2018,
-    "phone": "021-5550-1448",
-    "summary": "Penyelenggara Umroh & Haji Khusus dengan fokus pendampingan ibadah yang tenang, transparan, dan terintegrasi aplikasi jamaah.",
-    "highlights": [
-      "Pendampingan Mutowif bersertifikat & sesi live audio/video",
-      "Update dokumen, visa, dan jadwal keberangkatan langsung di aplikasi",
-      "Hotel dekat Masjidil Haram & Masjid Nabawi sesuai ketentuan paket",
-      "Tim layanan jamaah 24 jam selama berada di Tanah Suci"
-    ]
-  },
-  "mutowif": {
-    "id": "mtw-3",
-    "name": "Ustadz Hasan Basri",
-    "role": "Pembimbing rombongan",
-    "initial": "HB"
-  },
-  "logistics": {
-    "kloter": "Kloter SFR-HAJ-01",
-    "bus": "Bus 01 · Haji Khusus",
-    "airline": "Garuda Indonesia",
-    "flightOut": "GA 980 · CGK → JED",
-    "flightBack": "GA 981 · MED → CGK",
-    "baggage": "35 kg bagasi + 7 kg kabin",
-    "hotelMakkah": "Fairmont Makkah Clock Royal (★5)",
-    "hotelMakkahDist": "Akses langsung Masjidil Haram",
-    "hotelMadinah": "Oberoi Madinah (★5)",
-    "hotelMadinahDist": "±80 m ke Masjid Nabawi",
-    "roomType": "Double / 2 jamaah per kamar",
-    "meetingPoint": "Posko Maktab & Lobi Hotel Rombongan"
-  },
-  "jamaahFeatures": [
-    {
-      "id": "eid",
-      "icon": "id_card",
-      "title": "Kartu Jamaah Digital (E-ID)",
-      "description": "Identitas kloter, nomor bus, hotel Makkah & Madinah, QR rombongan, dan kontak darurat.",
-      "unlocked": false
+  "message": "Detail program",
+  "error": null,
+  "data": {
+    "id": 3,
+    "travelId": "safar",
+    "type": "Haji",
+    "name": "Haji Khusus 1448 H",
+    "departureDate": "2027-05-15",
+    "departureLabel": "Estimasi Mei 2027",
+    "durationDays": 26,
+    "priceAmount": 0,
+    "slotsRemaining": 6,
+    "slotsLabel": "Pendaftaran dibuka",
+    "images": [
+      "/assets/mina.jpg",
+      "/assets/makkah.jpg"
+    ],
+    "description": "Program Haji Khusus dengan pendampingan persiapan, perjalanan, maktab VIP, dan bimbingan ibadah intensif.",
+    "facilities": [
+      "Kuota resmi Haji Khusus & maktab VIP",
+      "Hotel bintang 5 ring 1 Makkah & Madinah",
+      "Bimbingan manasik intensif & Mutowif senior",
+      "Layanan kesehatan & tim operasional 24 jam"
+    ],
+    "travel": {
+      "id": "safar",
+      "name": "Safar Amanah Tour & Travel",
+      "initial": "SA",
+      "city": "Jakarta Selatan",
+      "license": "PPIU Kemenag No. U.148/2024",
+      "rating": 4.9,
+      "departuresCount": 1240,
+      "sinceYear": 2018,
+      "phone": "021-5550-1448",
+      "summary": "Penyelenggara Umroh & Haji Khusus dengan fokus pendampingan ibadah yang tenang, transparan, dan terintegrasi aplikasi jamaah.",
+      "highlights": [
+        "Pendampingan Mutowif bersertifikat & sesi live audio/video",
+        "Update dokumen, visa, dan jadwal keberangkatan langsung di aplikasi",
+        "Hotel dekat Masjidil Haram & Masjid Nabawi sesuai ketentuan paket",
+        "Tim layanan jamaah 24 jam selama berada di Tanah Suci"
+      ]
     },
-    {
-      "id": "docs",
-      "icon": "description",
-      "title": "Tracker Dokumen & Visa",
-      "description": "Pantau kelengkapan KTP, Paspor, Vaksin, Visa Umroh, hingga E-Tiket dalam satu layar.",
-      "unlocked": false
+    "mutowif": {
+      "id": "mtw-3",
+      "name": "Ustadz Hasan Basri",
+      "role": "Pembimbing rombongan",
+      "initial": "HB"
     },
-    {
-      "id": "logistics",
-      "icon": "flight",
-      "title": "Info Penerbangan & Hotel",
-      "description": "Rincian maskapai, nomor flight, bagasi, lokasi hotel, dan estimasi jarak ke masjid.",
-      "unlocked": false
+    "logistics": {
+      "kloter": "Kloter SFR-HAJ-01",
+      "bus": "Bus 01 · Haji Khusus",
+      "airline": "Garuda Indonesia",
+      "flightOut": "GA 980 · CGK → JED",
+      "flightBack": "GA 981 · MED → CGK",
+      "baggage": "35 kg bagasi + 7 kg kabin",
+      "hotelMakkah": "Fairmont Makkah Clock Royal (★5)",
+      "hotelMakkahDist": "Akses langsung Masjidil Haram",
+      "hotelMadinah": "Oberoi Madinah (★5)",
+      "hotelMadinahDist": "±80 m ke Masjid Nabawi",
+      "roomType": "Double / 2 jamaah per kamar",
+      "meetingPoint": "Posko Maktab & Lobi Hotel Rombongan"
     },
-    {
-      "id": "packing",
-      "icon": "checklist",
-      "title": "Checklist Persiapan Khusus",
-      "description": "Daftar perlengkapan umum ditambah checklist khusus dari travel penyelenggara.",
-      "unlocked": false
-    },
-    {
-      "id": "rundown",
-      "icon": "calendar",
-      "title": "Rundown Harian & Pengumuman",
-      "description": "Jadwal kegiatan harian, titik kumpul, serta pembaruan pengumuman langsung dari travel.",
-      "unlocked": false
-    },
-    {
-      "id": "live",
-      "icon": "live_tv",
-      "title": "Bimbingan Live Mutowif (WebRTC)",
-      "description": "Gabung sesi audio/video langsung bersama Mutowif saat manasik maupun di Tanah Suci.",
-      "unlocked": false
-    },
-    {
-      "id": "payment",
-      "icon": "payments",
-      "title": "Pembayaran Cicilan & Riwayat",
-      "description": "Bayar bertahap atau lunas, pantau potongan promo, dan simpan riwayat pembayaran.",
-      "unlocked": false
-    },
-    {
-      "id": "worship",
-      "icon": "mosque",
-      "title": "Panduan Ibadah & Tombol SOS",
-      "description": "Akses cepat Tuntunan, Doa, Al-Qur’an, serta tombol bantuan darurat ke Mutowif.",
-      "unlocked": false
-    }
-  ],
-  "isEnrolled": false
+    "jamaahFeatures": [
+      {
+        "id": "eid",
+        "icon": "id_card",
+        "title": "Kartu Jamaah Digital (E-ID)",
+        "description": "Identitas kloter, nomor bus, hotel Makkah & Madinah, QR rombongan, dan kontak darurat.",
+        "unlocked": false
+      },
+      {
+        "id": "docs",
+        "icon": "description",
+        "title": "Tracker Dokumen & Visa",
+        "description": "Pantau kelengkapan KTP, Paspor, Vaksin, Visa Umroh, hingga E-Tiket dalam satu layar.",
+        "unlocked": false
+      },
+      {
+        "id": "logistics",
+        "icon": "flight",
+        "title": "Info Penerbangan & Hotel",
+        "description": "Rincian maskapai, nomor flight, bagasi, lokasi hotel, dan estimasi jarak ke masjid.",
+        "unlocked": false
+      },
+      {
+        "id": "packing",
+        "icon": "checklist",
+        "title": "Checklist Persiapan Khusus",
+        "description": "Daftar perlengkapan umum ditambah checklist khusus dari travel penyelenggara.",
+        "unlocked": false
+      },
+      {
+        "id": "rundown",
+        "icon": "calendar",
+        "title": "Rundown Harian & Pengumuman",
+        "description": "Jadwal kegiatan harian, titik kumpul, serta pembaruan pengumuman langsung dari travel.",
+        "unlocked": false
+      },
+      {
+        "id": "live",
+        "icon": "live_tv",
+        "title": "Bimbingan Live Mutowif (WebRTC)",
+        "description": "Gabung sesi audio/video langsung bersama Mutowif saat manasik maupun di Tanah Suci.",
+        "unlocked": false
+      },
+      {
+        "id": "payment",
+        "icon": "payments",
+        "title": "Pembayaran Cicilan & Riwayat",
+        "description": "Bayar bertahap atau lunas, pantau potongan promo, dan simpan riwayat pembayaran.",
+        "unlocked": false
+      },
+      {
+        "id": "worship",
+        "icon": "mosque",
+        "title": "Panduan Ibadah & Tombol SOS",
+        "description": "Akses cepat Tuntunan, Doa, Al-Qur’an, serta tombol bantuan darurat ke Mutowif.",
+        "unlocked": false
+      }
+    ],
+    "isEnrolled": false
+  }
 }
