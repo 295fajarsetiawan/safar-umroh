@@ -1,0 +1,16 @@
+{
+  "jamaahCode": "SFR-2027-024",
+  "jamaahName": "Jamaah Safar",
+  "programName": "Umroh Plus Turki",
+  "programType": "Umroh",
+  "departureLabel": "12 Apr 2027",
+  "kloter": "Kloter HPM-TRK-04",
+  "bus": "Bus 01 · Grup Turki",
+  "mutowifName": "Ustadz Rafi Maulana",
+  "hotelMakkah": "Swissôtel Al Maqam (★5)",
+  "hotelMadinah": "Pullman Zamzam Madina (★5)",
+  "travelName": "Al-Haramain Premier Travel",
+  "emergencyPhone": "022-5550-2027",
+  "meetingPoint": "Titik Kumpul Lobi Hotel & Area Payung 12 Nabawi",
+  "qrPayload": "goumroh://jamaah/SFR-2027-024?kloter=Kloter%20HPM-TRK-04"
+}

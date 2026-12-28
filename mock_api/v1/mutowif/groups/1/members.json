@@ -1,0 +1,46 @@
+[
+  {
+    "id": "mem-1",
+    "name": "Ahmad Fauzi",
+    "initial": "AF",
+    "docs": {
+      "ktp": true,
+      "paspor": true,
+      "vaksin": true,
+      "emergency": true
+    }
+  },
+  {
+    "id": "mem-2",
+    "name": "Siti Aminah",
+    "initial": "SA",
+    "docs": {
+      "ktp": true,
+      "paspor": false,
+      "vaksin": true,
+      "emergency": false
+    }
+  },
+  {
+    "id": "mem-3",
+    "name": "Nur Hidayah",
+    "initial": "NH",
+    "docs": {
+      "ktp": true,
+      "paspor": false,
+      "vaksin": true,
+      "emergency": false
+    }
+  },
+  {
+    "id": "mem-4",
+    "name": "Budi Santoso",
+    "initial": "BS",
+    "docs": {
+      "ktp": true,
+      "paspor": true,
+      "vaksin": true,
+      "emergency": true
+    }
+  }
+]

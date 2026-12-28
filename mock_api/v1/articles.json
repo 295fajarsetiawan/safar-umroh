@@ -1,0 +1,26 @@
+[
+  {
+    "id": "art-1",
+    "kind": "Informasi",
+    "title": "Panduan persiapan dokumen sebelum berangkat Umroh",
+    "publishedDate": "2026-12-24",
+    "imageUrl": "/assets/madinah.jpg",
+    "body": "Siapkan paspor, identitas, dan dokumen kesehatan lebih awal. Periksa kembali nama dan masa berlaku dokumen bersama petugas sebelum keberangkatan."
+  },
+  {
+    "id": "art-2",
+    "kind": "Promo",
+    "title": "Diskon pendaftaran Umroh Ramadhan untuk periode awal",
+    "publishedDate": "2026-12-22",
+    "imageUrl": "/assets/makkah.jpg",
+    "body": "Potongan Rp 1.000.000 bagi jamaah yang mendaftar program Umroh Ramadhan menggunakan kode RAMADHAN1JT."
+  },
+  {
+    "id": "art-3",
+    "kind": "Berita",
+    "title": "Manasik bersama untuk jamaah keberangkatan Februari",
+    "publishedDate": "2026-12-20",
+    "imageUrl": "/assets/mina.jpg",
+    "body": "Sesi manasik membantu jamaah memahami rangkaian ibadah dan persiapan perjalanan."
+  }
+]

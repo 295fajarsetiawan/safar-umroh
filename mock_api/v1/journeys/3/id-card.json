@@ -1,0 +1,16 @@
+{
+  "jamaahCode": "SFR-2027-034",
+  "jamaahName": "Jamaah Safar",
+  "programName": "Haji Khusus 1448 H",
+  "programType": "Haji",
+  "departureLabel": "Estimasi Mei 2027",
+  "kloter": "Kloter SFR-HAJ-01",
+  "bus": "Bus 01 · Haji Khusus",
+  "mutowifName": "Ustadz Hasan Basri",
+  "hotelMakkah": "Fairmont Makkah Clock Royal (★5)",
+  "hotelMadinah": "Oberoi Madinah (★5)",
+  "travelName": "Safar Amanah Tour & Travel",
+  "emergencyPhone": "021-5550-1448",
+  "meetingPoint": "Posko Maktab & Lobi Hotel Rombongan",
+  "qrPayload": "goumroh://jamaah/SFR-2027-034?kloter=Kloter%20SFR-HAJ-01"
+}

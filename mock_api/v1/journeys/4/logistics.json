@@ -1,0 +1,14 @@
+{
+  "kloter": "Kloter SFR-KRB-02",
+  "bus": "Bus 03 · Rombongan Kurban",
+  "airline": "Saudia Airlines",
+  "flightOut": "SV 819 · CGK → JED",
+  "flightBack": "SV 818 · MED → CGK",
+  "baggage": "30 kg bagasi + 7 kg kabin",
+  "hotelMakkah": "Makkah Towers (★5)",
+  "hotelMakkahDist": "±180 m ke Masjidil Haram",
+  "hotelMadinah": "Dallah Taibah Hotel (★4)",
+  "hotelMadinahDist": "±140 m ke Masjid Nabawi",
+  "roomType": "Quad / 4 jamaah per kamar",
+  "meetingPoint": "Lobi Hotel & Pintu Marwah"
+}

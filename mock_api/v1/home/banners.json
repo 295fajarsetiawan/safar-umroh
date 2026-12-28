@@ -1,0 +1,26 @@
+[
+  {
+    "id": "bnr-1",
+    "title": "Promo Umroh Ramadhan",
+    "subtitle": "Potongan Rp 1.000.000 pendaftar awal",
+    "imageUrl": "/assets/makkah.jpg",
+    "targetProgramId": 1,
+    "promoCode": "RAMADHAN1JT"
+  },
+  {
+    "id": "bnr-2",
+    "title": "Umroh Plus Turki",
+    "subtitle": "15 hari bersama Turkish Airlines",
+    "imageUrl": "/assets/madinah.jpg",
+    "targetProgramId": 2,
+    "promoCode": "TURKI750"
+  },
+  {
+    "id": "bnr-3",
+    "title": "Umroh Tema Kurban",
+    "subtitle": "Kuota terbatas bulan Juni 2027",
+    "imageUrl": "/assets/mina.jpg",
+    "targetProgramId": 4,
+    "promoCode": "KURBAN500"
+  }
+]

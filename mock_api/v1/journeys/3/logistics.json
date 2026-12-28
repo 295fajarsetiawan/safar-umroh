@@ -1,0 +1,14 @@
+{
+  "kloter": "Kloter SFR-HAJ-01",
+  "bus": "Bus 01 · Haji Khusus",
+  "airline": "Garuda Indonesia",
+  "flightOut": "GA 980 · CGK → JED",
+  "flightBack": "GA 981 · MED → CGK",
+  "baggage": "35 kg bagasi + 7 kg kabin",
+  "hotelMakkah": "Fairmont Makkah Clock Royal (★5)",
+  "hotelMakkahDist": "Akses langsung Masjidil Haram",
+  "hotelMadinah": "Oberoi Madinah (★5)",
+  "hotelMadinahDist": "±80 m ke Masjid Nabawi",
+  "roomType": "Double / 2 jamaah per kamar",
+  "meetingPoint": "Posko Maktab & Lobi Hotel Rombongan"
+}

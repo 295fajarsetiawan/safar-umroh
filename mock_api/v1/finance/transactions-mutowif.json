@@ -1,0 +1,26 @@
+{
+  "scope": "mutowif",
+  "balance": 1375000,
+  "totalIn": 1500000,
+  "totalOut": 125000,
+  "transactions": [
+    {
+      "id": "trx-m-1",
+      "scope": "mutowif",
+      "kind": "in",
+      "title": "Uang operasional perjalanan",
+      "amount": 1500000,
+      "date": "2026-12-15",
+      "source": "Transfer Travel"
+    },
+    {
+      "id": "trx-m-2",
+      "scope": "mutowif",
+      "kind": "out",
+      "title": "Transport koordinasi",
+      "amount": 125000,
+      "date": "2026-12-16",
+      "source": "Manual"
+    }
+  ]
+}

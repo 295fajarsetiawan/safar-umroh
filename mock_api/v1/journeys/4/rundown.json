@@ -1,0 +1,23 @@
+[
+  {
+    "day": 1,
+    "dateLabel": "18 Feb 2027",
+    "time": "08:00",
+    "title": "Kumpul di Bandara Soekarno-Hatta",
+    "description": "Terminal 3 Internasional, pembagian paspor & boarding pass."
+  },
+  {
+    "day": 1,
+    "dateLabel": "18 Feb 2027",
+    "time": "14:00",
+    "title": "Penerbangan menuju Jeddah (SV 817)",
+    "description": "Persiapan miqat sesuai arahan Mutowif."
+  },
+  {
+    "day": 2,
+    "dateLabel": "19 Feb 2027",
+    "time": "06:00",
+    "title": "Tiba di Makkah & Check-in Hotel",
+    "description": "Istirahat singkat, dilanjutkan Umroh pertama bersama Mutowif."
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "tsk-1",
+    "title": "Verifikasi kelengkapan paspor rombongan",
+    "dueLabel": "Hari ini",
+    "completed": false
+  },
+  {
+    "id": "tsk-2",
+    "title": "Konfirmasi jadwal briefing manasik",
+    "dueLabel": "Besok",
+    "completed": true
+  },
+  {
+    "id": "tsk-3",
+    "title": "Uji ruang live WebRTC sebelum keberangkatan",
+    "dueLabel": "H-3",
+    "completed": false
+  }
+]

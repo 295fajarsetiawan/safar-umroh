@@ -1,0 +1,50 @@
+[
+  {
+    "id": "gen-1",
+    "label": "Paspor dan dokumen identitas",
+    "source": "Umum",
+    "completed": true
+  },
+  {
+    "id": "gen-2",
+    "label": "Tiket dan jadwal perjalanan",
+    "source": "Umum",
+    "completed": false
+  },
+  {
+    "id": "gen-3",
+    "label": "Pakaian ihram / perlengkapan ibadah",
+    "source": "Umum",
+    "completed": true
+  },
+  {
+    "id": "gen-4",
+    "label": "Obat pribadi & vitamin",
+    "source": "Umum",
+    "completed": false
+  },
+  {
+    "id": "gen-5",
+    "label": "Pengisi daya dan adaptor universal",
+    "source": "Umum",
+    "completed": false
+  },
+  {
+    "id": "gen-6",
+    "label": "Kontak darurat keluarga & travel",
+    "source": "Umum",
+    "completed": true
+  },
+  {
+    "id": "trv-2-1",
+    "label": "Bukti ikut manasik Plus Turki",
+    "source": "Travel",
+    "completed": false
+  },
+  {
+    "id": "trv-2-2",
+    "label": "Dokumen tambahan rute Turki",
+    "source": "Travel",
+    "completed": false
+  }
+]

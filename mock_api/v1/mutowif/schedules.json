@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "travelId": "safar",
+    "type": "Umroh",
+    "name": "Umroh Ramadhan 1448 H",
+    "departureDate": "2027-02-18",
+    "departureLabel": "18 Feb 2027",
+    "durationDays": 12,
+    "priceAmount": 34900000,
+    "slotsRemaining": 8,
+    "slotsLabel": "Sisa 8 kursi",
+    "images": [
+      "/assets/makkah.jpg",
+      "/assets/madinah.jpg"
+    ]
+  },
+  {
+    "id": 4,
+    "travelId": "safar",
+    "type": "Umroh",
+    "name": "Umroh Tema Kurban",
+    "departureDate": "2027-06-20",
+    "departureLabel": "20 Jun 2027",
+    "durationDays": 11,
+    "priceAmount": 32900000,
+    "slotsRemaining": 10,
+    "slotsLabel": "Sisa 10 kursi",
+    "images": [
+      "/assets/makkah.jpg",
+      "/assets/mina.jpg"
+    ]
+  }
+]

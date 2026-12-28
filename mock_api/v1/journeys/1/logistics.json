@@ -1,0 +1,14 @@
+{
+  "kloter": "Kloter SFR-RMD-01",
+  "bus": "Bus 02 · Rombongan A",
+  "airline": "Saudia Airlines",
+  "flightOut": "SV 817 · CGK → JED",
+  "flightBack": "SV 816 · MED → CGK",
+  "baggage": "30 kg bagasi + 7 kg kabin",
+  "hotelMakkah": "Pullman Zamzam Makkah (★5)",
+  "hotelMakkahDist": "±150 m ke pelataran Masjidil Haram",
+  "hotelMadinah": "Anwar Al Madinah Mövenpick (★5)",
+  "hotelMadinahDist": "±100 m ke gerbang Masjid Nabawi",
+  "roomType": "Quad / 4 jamaah per kamar",
+  "meetingPoint": "Lobi Utama Hotel & Pintu King Fahd (Gate 79)"
+}

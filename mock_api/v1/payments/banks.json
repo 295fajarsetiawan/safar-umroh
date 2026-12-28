@@ -1,0 +1,32 @@
+[
+  {
+    "code": "BSI",
+    "name": "Bank Syariah Indonesia",
+    "vaPrefix": "9001"
+  },
+  {
+    "code": "BCA",
+    "name": "Bank Central Asia",
+    "vaPrefix": "3901"
+  },
+  {
+    "code": "MANDIRI",
+    "name": "Bank Mandiri",
+    "vaPrefix": "8801"
+  },
+  {
+    "code": "BNI",
+    "name": "Bank Negara Indonesia",
+    "vaPrefix": "8201"
+  },
+  {
+    "code": "BRI",
+    "name": "Bank Rakyat Indonesia",
+    "vaPrefix": "2620"
+  },
+  {
+    "code": "PERMATA",
+    "name": "Bank Permata",
+    "vaPrefix": "8528"
+  }
+]

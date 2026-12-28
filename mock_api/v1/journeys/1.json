@@ -1,0 +1,101 @@
+{
+  "program": {
+    "id": 1,
+    "travelId": "safar",
+    "type": "Umroh",
+    "name": "Umroh Ramadhan 1448 H",
+    "departureDate": "2027-02-18",
+    "departureLabel": "18 Feb 2027",
+    "durationDays": 12,
+    "priceAmount": 34900000,
+    "slotsRemaining": 8,
+    "slotsLabel": "Sisa 8 kursi",
+    "images": [
+      "/assets/makkah.jpg",
+      "/assets/madinah.jpg"
+    ]
+  },
+  "travel": {
+    "id": "safar",
+    "name": "Safar Amanah Tour & Travel",
+    "initial": "SA",
+    "city": "Jakarta Selatan",
+    "license": "PPIU Kemenag No. U.148/2024",
+    "rating": 4.9,
+    "departuresCount": 1240,
+    "sinceYear": 2018,
+    "phone": "021-5550-1448",
+    "summary": "Penyelenggara Umroh & Haji Khusus dengan fokus pendampingan ibadah yang tenang, transparan, dan terintegrasi aplikasi jamaah.",
+    "highlights": [
+      "Pendampingan Mutowif bersertifikat & sesi live audio/video",
+      "Update dokumen, visa, dan jadwal keberangkatan langsung di aplikasi",
+      "Hotel dekat Masjidil Haram & Masjid Nabawi sesuai ketentuan paket",
+      "Tim layanan jamaah 24 jam selama berada di Tanah Suci"
+    ]
+  },
+  "mutowif": {
+    "id": "mtw-1",
+    "name": "Ustadz Ahmad Fadli",
+    "role": "Mutowif utama",
+    "initial": "AF"
+  },
+  "logistics": {
+    "kloter": "Kloter SFR-RMD-01",
+    "bus": "Bus 02 · Rombongan A",
+    "airline": "Saudia Airlines",
+    "flightOut": "SV 817 · CGK → JED",
+    "flightBack": "SV 816 · MED → CGK",
+    "baggage": "30 kg bagasi + 7 kg kabin",
+    "hotelMakkah": "Pullman Zamzam Makkah (★5)",
+    "hotelMakkahDist": "±150 m ke pelataran Masjidil Haram",
+    "hotelMadinah": "Anwar Al Madinah Mövenpick (★5)",
+    "hotelMadinahDist": "±100 m ke gerbang Masjid Nabawi",
+    "roomType": "Quad / 4 jamaah per kamar",
+    "meetingPoint": "Lobi Utama Hotel & Pintu King Fahd (Gate 79)"
+  },
+  "readiness": {
+    "overallPercent": 35,
+    "docsDone": 2,
+    "docsTotal": 6,
+    "checklistDone": 4,
+    "checklistTotal": 9,
+    "paymentRatio": 0.25
+  },
+  "announcement": {
+    "id": "ann-1",
+    "message": "Manasik akbar rombongan Februari dilaksanakan 7 hari sebelum keberangkatan. Pastikan paspor sudah diunggah.",
+    "updatedAt": "2026-12-28T01:00:00Z"
+  },
+  "paymentSummary": {
+    "programId": 1,
+    "totalAmount": 34900000,
+    "discountAmount": 1000000,
+    "paidAmount": 8500000,
+    "dueAmount": 25400000,
+    "history": [
+      {
+        "id": "pay-101",
+        "programId": 1,
+        "amount": 8500000,
+        "plan": "cicilan",
+        "method": "Virtual Account",
+        "bankCode": "BSI",
+        "paidAt": "2026-12-20T09:15:00Z",
+        "status": "paid"
+      }
+    ]
+  },
+  "liveSession": {
+    "programId": 1,
+    "isOpen": false,
+    "roomCode": "LIVE-SFR-1",
+    "hostName": "Ustadz Ahmad Fadli",
+    "updatedAt": "2026-12-28T01:00:00Z"
+  },
+  "sosStatus": {
+    "programId": 1,
+    "active": false,
+    "meetingPoint": "Lobi Utama Hotel & Pintu King Fahd (Gate 79)",
+    "updatedAt": null
+  }
+}

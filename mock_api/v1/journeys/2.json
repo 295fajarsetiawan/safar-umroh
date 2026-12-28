@@ -1,0 +1,90 @@
+{
+  "program": {
+    "id": 2,
+    "travelId": "haramain",
+    "type": "Umroh",
+    "name": "Umroh Plus Turki",
+    "departureDate": "2027-04-12",
+    "departureLabel": "12 Apr 2027",
+    "durationDays": 15,
+    "priceAmount": 42500000,
+    "slotsRemaining": 12,
+    "slotsLabel": "Sisa 12 kursi",
+    "images": [
+      "/assets/madinah.jpg",
+      "/assets/makkah.jpg"
+    ]
+  },
+  "travel": {
+    "id": "haramain",
+    "name": "Al-Haramain Premier Travel",
+    "initial": "HP",
+    "city": "Bandung",
+    "license": "PPIU Kemenag No. U.292/2023",
+    "rating": 4.8,
+    "departuresCount": 890,
+    "sinceYear": 2019,
+    "phone": "022-5550-2027",
+    "summary": "Spesialis perjalanan Umroh Plus wisata halal mancanegara dan rombongan keluarga dengan itinerary terukur.",
+    "highlights": [
+      "Rute penerbangan langsung & transit nyaman bersama tour leader",
+      "Kartu jamaah digital & info hotel real-time untuk seluruh rombongan",
+      "Manasik hybrid online + offline sebelum hari keberangkatan",
+      "Transparansi cicilan dan riwayat pembayaran di aplikasi"
+    ]
+  },
+  "mutowif": {
+    "id": "mtw-2",
+    "name": "Ustadz Rafi Maulana",
+    "role": "Mutowif pendamping",
+    "initial": "RM"
+  },
+  "logistics": {
+    "kloter": "Kloter HPM-TRK-04",
+    "bus": "Bus 01 · Grup Turki",
+    "airline": "Turkish Airlines",
+    "flightOut": "TK 57 · CGK → IST → JED",
+    "flightBack": "TK 95 · MED → IST → CGK",
+    "baggage": "30 kg bagasi + 8 kg kabin",
+    "hotelMakkah": "Swissôtel Al Maqam (★5)",
+    "hotelMakkahDist": "±120 m ke Masjidil Haram",
+    "hotelMadinah": "Pullman Zamzam Madina (★5)",
+    "hotelMadinahDist": "±150 m ke Masjid Nabawi",
+    "roomType": "Triple / 3 jamaah per kamar",
+    "meetingPoint": "Titik Kumpul Lobi Hotel & Area Payung 12 Nabawi"
+  },
+  "readiness": {
+    "overallPercent": 13,
+    "docsDone": 0,
+    "docsTotal": 6,
+    "checklistDone": 3,
+    "checklistTotal": 8,
+    "paymentRatio": 0
+  },
+  "announcement": {
+    "id": "ann-1",
+    "message": "Manasik akbar rombongan Februari dilaksanakan 7 hari sebelum keberangkatan. Pastikan paspor sudah diunggah.",
+    "updatedAt": "2026-12-28T01:00:00Z"
+  },
+  "paymentSummary": {
+    "programId": 2,
+    "totalAmount": 42500000,
+    "discountAmount": 0,
+    "paidAmount": 0,
+    "dueAmount": 42500000,
+    "history": []
+  },
+  "liveSession": {
+    "programId": 2,
+    "isOpen": false,
+    "roomCode": "LIVE-SFR-2",
+    "hostName": "Ustadz Rafi Maulana",
+    "updatedAt": "2026-12-28T01:00:00Z"
+  },
+  "sosStatus": {
+    "programId": 2,
+    "active": false,
+    "meetingPoint": "Titik Kumpul Lobi Hotel & Area Payung 12 Nabawi",
+    "updatedAt": null
+  }
+}

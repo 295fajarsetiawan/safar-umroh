@@ -1,0 +1,26 @@
+[
+  {
+    "id": "gd-1",
+    "title": "Persiapan & Niat Ihram",
+    "icon": "ihram",
+    "summary": "Pelajari niat, larangan ihram, dan titik miqat sesuai bimbingan Mutowif."
+  },
+  {
+    "id": "gd-2",
+    "title": "Tawaf",
+    "icon": "tawaf",
+    "summary": "7 putaran mengelilingi Ka’bah dimulai dari arah Hajar Aswad dengan menjaga kekhusyukan."
+  },
+  {
+    "id": "gd-3",
+    "title": "Sa’i",
+    "icon": "sai",
+    "summary": "Berjalan 7 kali antara Bukit Shafa dan Marwah sembari memperbanyak doa dan zikir."
+  },
+  {
+    "id": "gd-4",
+    "title": "Tahallul",
+    "icon": "tahallul",
+    "summary": "Mencukur atau memotong sebagian rambut sebagai penutup rangkaian ibadah Umroh."
+  }
+]

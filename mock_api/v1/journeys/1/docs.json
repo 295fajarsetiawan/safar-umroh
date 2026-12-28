@@ -1,0 +1,44 @@
+[
+  {
+    "key": "ktp",
+    "label": "KTP / Identitas Diri",
+    "hint": "Unggah foto KTP yang jelas",
+    "selfUpload": true,
+    "status": "verified"
+  },
+  {
+    "key": "paspor",
+    "label": "Paspor (min. berlaku 6 bln)",
+    "hint": "Halaman biodata paspor aktif",
+    "selfUpload": true,
+    "status": "pending"
+  },
+  {
+    "key": "vaksin",
+    "label": "Sertifikat Vaksin Meningitis",
+    "hint": "Buku kuning / sertifikat resmi",
+    "selfUpload": true,
+    "status": "pending"
+  },
+  {
+    "key": "foto",
+    "label": "Pas Foto 4x6 Latar Putih",
+    "hint": "Untuk keperluan visa & kartu jamaah",
+    "selfUpload": true,
+    "status": "uploaded"
+  },
+  {
+    "key": "visa",
+    "label": "Visa Umroh / Haji",
+    "hint": "Diproses & diterbitkan oleh travel",
+    "selfUpload": false,
+    "status": "processing"
+  },
+  {
+    "key": "tiket",
+    "label": "E-Tiket & Boarding Info",
+    "hint": "Tersedia H-7 sebelum keberangkatan",
+    "selfUpload": false,
+    "status": "processing"
+  }
+]
