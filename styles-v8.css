@@ -1,0 +1,103 @@
+/* Lapisan v8: Profil Travel, Preview Fitur Jamaah, dan Pusat Fitur Detail Perjalanan */
+.enrolled-banner{background:linear-gradient(130deg,#145945,#267c5e);color:#fff;border-radius:16px;padding:13px 14px;margin:12px 0;box-shadow:0 7px 18px #14594524}
+.enrolled-banner .row{align-items:center}
+.enrolled-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;background:#ffffff24;color:#eafff3;padding:4px 8px;border-radius:999px}
+.enrolled-banner h4{margin:8px 0 3px;font-size:14px;color:#fff}
+.enrolled-banner p{margin:0;font-size:11px;color:#d6efe1;line-height:1.45}
+.enrolled-actions{display:flex;gap:8px;margin-top:10px}
+.enrolled-actions button{flex:1;border:0;border-radius:10px;padding:8px 10px;font-size:11px;font-weight:800;cursor:pointer}
+.enrolled-actions .btn-light{background:#fff;color:#145945}
+.enrolled-actions .btn-ghost{background:#ffffff22;color:#fff;border:1px solid #ffffff38}
+
+.travel-mini-card{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #e2ece4;border-radius:15px;padding:12px;margin:12px 0 4px;cursor:pointer;box-shadow:0 5px 14px #173f2708}
+.travel-logo{width:42px;height:42px;border-radius:12px;background:#e6f3ea;color:#17634d;display:grid;place-items:center;font-weight:900;font-size:14px;flex:none;letter-spacing:-.4px}
+.travel-mini-card strong{display:block;font-size:12px;color:#1f3d2f}
+.travel-mini-card small{display:block;font-size:10px;color:#789081;margin-top:3px}
+.travel-verified{display:inline-block;font-size:9px;font-weight:800;color:#17634d;background:#e6f4ec;padding:2px 6px;border-radius:6px;margin-top:4px}
+
+.feature-preview-list{display:flex;flex-direction:column;gap:9px;margin:6px 0 14px}
+.feature-preview-item{display:flex;align-items:flex-start;gap:11px;background:#fff;border:1px solid #e6eee7;border-radius:14px;padding:12px;box-shadow:0 4px 12px #173f2706}
+.feature-preview-item.is-active{cursor:pointer;border-color:#c4e2d0;background:#f8fdf9}
+.feature-preview-item.is-active:active{background:#edf8f1}
+.feature-icon-box{width:38px;height:38px;border-radius:11px;background:#e8f4ec;color:#17634d;display:grid;place-items:center;font-size:18px;flex:none}
+.feature-preview-body{flex:1;min-width:0}
+.feature-preview-body strong{display:block;font-size:12px;color:#1d3b2d}
+.feature-preview-body p{margin:4px 0 0;font-size:10.5px;color:#70877a;line-height:1.45}
+.feature-status-pill{display:inline-block;font-size:9px;font-weight:800;padding:3px 7px;border-radius:999px;margin-top:6px;background:#eef3ef;color:#627b6d}
+.feature-status-pill.active{background:#dff3e7;color:#15694e}
+
+.desc-highlight-box{background:#f5fbf7;border:1px solid #d5eadc;border-radius:14px;padding:12px;margin-top:10px}
+.desc-highlight-box strong{display:block;font-size:12px;color:#165b46;margin-bottom:6px}
+.desc-highlight-box p{margin:4px 0;font-size:11px;color:#4f6b5d;line-height:1.45}
+
+.readiness-card{background:linear-gradient(135deg,#13523f,#247a5c);color:#fff;border-radius:18px;padding:15px;margin-top:12px;box-shadow:0 8px 20px #13523f26}
+.readiness-card .row{align-items:center}
+.readiness-kloter{font-size:10px;font-weight:800;background:#ffffff22;color:#e8fff2;padding:4px 8px;border-radius:999px}
+.readiness-card h4{margin:9px 0 3px;font-size:16px;color:#fff}
+.readiness-meta{font-size:11px;color:#d6efe1;margin:0}
+.readiness-bar{height:8px;background:#ffffff2b;border-radius:999px;overflow:hidden;margin:11px 0 8px}
+.readiness-bar span{display:block;height:100%;background:#9df0c2;border-radius:999px;transition:width .25s ease}
+.readiness-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.readiness-pills span{font-size:10px;background:#ffffff1c;color:#effff5;padding:4px 8px;border-radius:8px;font-weight:700}
+
+.feature-hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:6px 0 12px}
+.feature-hub-tile{background:#fff;border:1px solid #e4eee6;border-radius:15px;padding:12px;text-align:left;cursor:pointer;box-shadow:0 5px 13px #173f2708;display:flex;flex-direction:column;gap:5px}
+.feature-hub-tile:active{background:#f2faf5}
+.feature-hub-top{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}
+.feature-hub-icon{width:34px;height:34px;border-radius:10px;background:#e8f4ec;color:#17634d;display:grid;place-items:center;font-size:17px}
+.feature-hub-badge{font-size:9px;font-weight:800;padding:3px 6px;border-radius:6px;background:#eaf4ec;color:#17634d}
+.feature-hub-badge.warn{background:#fff1dc;color:#a5641b}
+.feature-hub-tile strong{font-size:12px;color:#1d3b2d;margin-top:3px}
+.feature-hub-tile small{font-size:10px;color:#7e9386;line-height:1.35}
+
+.worship-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 12px}
+.worship-strip button{background:#fff;border:1px solid #e4eee6;border-radius:13px;padding:10px 6px;cursor:pointer;text-align:center;color:#274c3b;font-size:11px;font-weight:800}
+.worship-strip b{display:block;font-size:19px;color:#17634d;margin-bottom:4px}
+
+.sos-card{background:#fff6f4;border:1px solid #f4d3cc;border-radius:15px;padding:13px;margin:10px 0}
+.sos-card h4{margin:6px 0 4px;font-size:13px;color:#993226}
+.sos-card p{margin:0;font-size:11px;color:#7d4a43;line-height:1.45}
+.sos-btn{width:100%;margin-top:10px;border:0;border-radius:11px;padding:10px 12px;background:#c84333;color:#fff;font-size:11.5px;font-weight:800;cursor:pointer}
+.sos-btn.sent{background:#1d7a59}
+
+.eid-card{background:linear-gradient(145deg,#124f3d,#1f7759);color:#fff;border-radius:20px;padding:18px;box-shadow:0 12px 26px #124f3d33;position:relative;overflow:hidden}
+.eid-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px dashed #ffffff38;padding-bottom:12px;margin-bottom:13px}
+.eid-brand{font-size:16px;font-weight:900;letter-spacing:-.4px}
+.eid-brand small{display:block;font-size:9px;font-weight:700;letter-spacing:.7px;color:#bdecd3;margin-top:2px}
+.eid-chip{font-size:10px;font-weight:800;background:#ffffff24;padding:5px 9px;border-radius:999px}
+.eid-name{font-size:19px;font-weight:900;margin:0}
+.eid-code{font-size:11px;color:#c9f1db;margin:4px 0 12px;letter-spacing:.6px}
+.eid-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:#ffffff16;border-radius:13px;padding:11px}
+.eid-grid small{display:block;font-size:9.5px;color:#bfead2}
+.eid-grid strong{display:block;font-size:11.5px;color:#fff;margin-top:2px}
+.eid-qr-wrap{margin-top:14px;background:#fff;color:#173d2f;border-radius:14px;padding:12px;display:flex;align-items:center;gap:12px}
+.eid-qr-wrap svg{width:68px;height:68px;flex:none}
+.eid-qr-wrap strong{display:block;font-size:12px}
+.eid-qr-wrap small{display:block;font-size:10px;color:#688073;margin-top:3px;line-height:1.4}
+
+.doc-row{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #e5eee7;border-radius:14px;padding:12px;margin:8px 0}
+.doc-status-dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:15px;font-weight:900;flex:none;background:#f3f6f4;color:#7a9083}
+.doc-status-dot.done{background:#dff3e7;color:#17634d}
+.doc-status-dot.process{background:#fff1dc;color:#a5641b}
+.doc-row-body{flex:1;min-width:0}
+.doc-row-body strong{display:block;font-size:12px;color:#1d3b2d}
+.doc-row-body small{display:block;font-size:10px;color:#7e9386;margin-top:3px}
+.doc-action-btn{border:1px solid #c5dfd0;background:#eef8f1;color:#17634d;border-radius:9px;padding:7px 9px;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap}
+.doc-action-btn.done{background:#fff;color:#60796c;border-color:#dce5df}
+
+.logistics-route{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f4faf6;border:1px solid #d9ece0;border-radius:13px;padding:12px;margin:10px 0}
+.logistics-route strong{display:block;font-size:15px;color:#17634d}
+.logistics-route small{display:block;font-size:10px;color:#6f8679}
+.logistics-arrow{font-size:18px;color:#17634d;font-weight:900}
+.hotel-item{border-top:1px solid #edf2ee;padding-top:10px;margin-top:10px}
+.hotel-item:first-of-type{border-top:0;padding-top:0;margin-top:6px}
+.hotel-item strong{display:block;font-size:12.5px;color:#1d3b2d}
+.hotel-item small{display:block;font-size:10.5px;color:#6f8679;margin-top:3px;line-height:1.45}
+
+.travel-hero{background:linear-gradient(135deg,#155945,#2b8465);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px}
+.travel-hero h3{margin:8px 0 4px;font-size:18px;color:#fff}
+.travel-hero p{margin:0;font-size:11px;color:#d6efe1;line-height:1.45}
+.travel-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.travel-stats div{background:#ffffff1c;border-radius:11px;padding:8px;text-align:center}
+.travel-stats strong{display:block;font-size:13px;color:#fff}
+.travel-stats small{display:block;font-size:9.5px;color:#d4eee0;margin-top:2px}
