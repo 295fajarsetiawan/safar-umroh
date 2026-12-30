@@ -1,8 +1,12 @@
 {
-  "id": "usr-mutowif-01",
-  "role": "mutowif",
-  "name": "Ustadz Ahmad Fadli",
-  "email": "mutowif@goumroh.example",
-  "phone": "0811-2233-4455",
-  "avatarInitial": "AF"
+  "message": "Profil pengguna",
+  "error": null,
+  "data": {
+    "id": "usr-mutowif-01",
+    "role": "mutowif",
+    "name": "Ustadz Ahmad Fadli",
+    "email": "mutowif@goumroh.example",
+    "phone": "0811-2233-4455",
+    "avatarInitial": "AF"
+  }
 }

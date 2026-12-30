@@ -1,0 +1,54 @@
+{
+  "message": "Daftar dokumen perjalanan",
+  "error": null,
+  "data": [
+    {
+      "key": "ktp",
+      "label": "KTP / Identitas Diri",
+      "hint": "Unggah foto KTP yang jelas",
+      "selfUpload": true,
+      "status": "pending"
+    },
+    {
+      "key": "paspor",
+      "label": "Paspor (min. berlaku 6 bln)",
+      "hint": "Halaman biodata paspor aktif",
+      "selfUpload": true,
+      "status": "pending"
+    },
+    {
+      "key": "vaksin",
+      "label": "Sertifikat Vaksin Meningitis",
+      "hint": "Buku kuning / sertifikat resmi",
+      "selfUpload": true,
+      "status": "pending"
+    },
+    {
+      "key": "foto",
+      "label": "Pas Foto 4x6 Latar Putih",
+      "hint": "Untuk keperluan visa & kartu jamaah",
+      "selfUpload": true,
+      "status": "pending"
+    },
+    {
+      "key": "visa",
+      "label": "Visa Umroh / Haji",
+      "hint": "Diproses & diterbitkan oleh travel",
+      "selfUpload": false,
+      "status": "processing"
+    },
+    {
+      "key": "tiket",
+      "label": "E-Tiket & Boarding Info",
+      "hint": "Tersedia H-7 sebelum keberangkatan",
+      "selfUpload": false,
+      "status": "processing"
+    }
+  ],
+  "pagination": {
+    "current_page": 1,
+    "per_page": 20,
+    "total_items": 6,
+    "total_pages": 1
+  }
+}

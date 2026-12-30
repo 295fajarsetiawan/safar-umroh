@@ -1,8 +1,12 @@
 {
-  "id": "usr-jamaah-01",
-  "role": "jamaah",
-  "name": "Jamaah Safar",
-  "email": "jamaah@goumroh.example",
-  "phone": "0812-3456-7890",
-  "avatarInitial": "JS"
+  "message": "Profil pengguna",
+  "error": null,
+  "data": {
+    "id": "usr-jamaah-01",
+    "role": "jamaah",
+    "name": "Jamaah Safar",
+    "email": "jamaah@goumroh.example",
+    "phone": "0812-3456-7890",
+    "avatarInitial": "JS"
+  }
 }

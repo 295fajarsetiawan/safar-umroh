@@ -1,14 +1,18 @@
 {
-  "kloter": "Kloter HPM-TRK-04",
-  "bus": "Bus 01 · Grup Turki",
-  "airline": "Turkish Airlines",
-  "flightOut": "TK 57 · CGK → IST → JED",
-  "flightBack": "TK 95 · MED → IST → CGK",
-  "baggage": "30 kg bagasi + 8 kg kabin",
-  "hotelMakkah": "Swissôtel Al Maqam (★5)",
-  "hotelMakkahDist": "±120 m ke Masjidil Haram",
-  "hotelMadinah": "Pullman Zamzam Madina (★5)",
-  "hotelMadinahDist": "±150 m ke Masjid Nabawi",
-  "roomType": "Triple / 3 jamaah per kamar",
-  "meetingPoint": "Titik Kumpul Lobi Hotel & Area Payung 12 Nabawi"
+  "message": "Informasi penerbangan & hotel",
+  "error": null,
+  "data": {
+    "kloter": "Kloter HPM-TRK-04",
+    "bus": "Bus 01 · Grup Turki",
+    "airline": "Turkish Airlines",
+    "flightOut": "TK 57 · CGK → IST → JED",
+    "flightBack": "TK 95 · MED → IST → CGK",
+    "baggage": "30 kg bagasi + 8 kg kabin",
+    "hotelMakkah": "Swissôtel Al Maqam (★5)",
+    "hotelMakkahDist": "±120 m ke Masjidil Haram",
+    "hotelMadinah": "Pullman Zamzam Madina (★5)",
+    "hotelMadinahDist": "±150 m ke Masjid Nabawi",
+    "roomType": "Triple / 3 jamaah per kamar",
+    "meetingPoint": "Titik Kumpul Lobi Hotel & Area Payung 12 Nabawi"
+  }
 }

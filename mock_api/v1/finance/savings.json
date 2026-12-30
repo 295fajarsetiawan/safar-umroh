@@ -1,8 +1,18 @@
-[
-  {
-    "id": "sav-1",
-    "name": "Tabungan Umroh Ramadhan",
-    "targetAmount": 34900000,
-    "currentAmount": 8500000
+{
+  "message": "Daftar target tabungan",
+  "error": null,
+  "data": [
+    {
+      "id": "sav-1",
+      "name": "Tabungan Umroh Ramadhan",
+      "targetAmount": 34900000,
+      "currentAmount": 8500000
+    }
+  ],
+  "pagination": {
+    "current_page": 1,
+    "per_page": 20,
+    "total_items": 1,
+    "total_pages": 1
   }
-]
+}

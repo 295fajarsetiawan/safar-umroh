@@ -1,38 +1,58 @@
 {
-  "travel": {
-    "id": "haramain",
-    "name": "Al-Haramain Premier Travel",
-    "initial": "HP",
-    "city": "Bandung",
-    "license": "PPIU Kemenag No. U.292/2023",
-    "rating": 4.8,
-    "departuresCount": 890,
-    "sinceYear": 2019,
-    "phone": "022-5550-2027",
-    "summary": "Spesialis perjalanan Umroh Plus wisata halal mancanegara dan rombongan keluarga dengan itinerary terukur.",
-    "highlights": [
-      "Rute penerbangan langsung & transit nyaman bersama tour leader",
-      "Kartu jamaah digital & info hotel real-time untuk seluruh rombongan",
-      "Manasik hybrid online + offline sebelum hari keberangkatan",
-      "Transparansi cicilan dan riwayat pembayaran di aplikasi"
-    ]
-  },
-  "programs": [
-    {
-      "id": 2,
-      "travelId": "haramain",
-      "type": "Umroh",
-      "name": "Umroh Plus Turki",
-      "departureDate": "2027-04-12",
-      "departureLabel": "12 Apr 2027",
-      "durationDays": 15,
-      "priceAmount": 42500000,
-      "slotsRemaining": 12,
-      "slotsLabel": "Sisa 12 kursi",
-      "images": [
-        "/assets/madinah.jpg",
-        "/assets/makkah.jpg"
+  "message": "Detail travel",
+  "error": null,
+  "data": {
+    "travel": {
+      "id": "haramain",
+      "name": "Al-Haramain Premier Travel",
+      "initial": "HP",
+      "city": "Bandung",
+      "license": "PPIU Kemenag No. U.292/2023",
+      "rating": 4.8,
+      "departuresCount": 890,
+      "sinceYear": 2019,
+      "phone": "022-5550-2027",
+      "summary": "Spesialis perjalanan Umroh Plus wisata halal mancanegara dan rombongan keluarga dengan itinerary terukur.",
+      "highlights": [
+        "Rute penerbangan langsung & transit nyaman bersama tour leader",
+        "Kartu jamaah digital & info hotel real-time untuk seluruh rombongan",
+        "Manasik hybrid online + offline sebelum hari keberangkatan",
+        "Transparansi cicilan dan riwayat pembayaran di aplikasi"
       ]
-    }
-  ]
+    },
+    "programs": [
+      {
+        "id": 2,
+        "travelId": "haramain",
+        "type": "Umroh",
+        "name": "Umroh Plus Turki",
+        "departureDate": "2027-04-12",
+        "departureLabel": "12 Apr 2027",
+        "durationDays": 15,
+        "priceAmount": 42500000,
+        "slotsRemaining": 12,
+        "slotsLabel": "Sisa 12 kursi",
+        "images": [
+          "/assets/madinah.jpg",
+          "/assets/makkah.jpg"
+        ]
+      },
+      {
+        "id": 5,
+        "travelId": "haramain",
+        "type": "Umroh",
+        "name": "Umroh Reguler Madinah",
+        "departureDate": "2027-08-08",
+        "departureLabel": "8 Agu 2027",
+        "durationDays": 10,
+        "priceAmount": 29900000,
+        "slotsRemaining": 15,
+        "slotsLabel": "Sisa 15 kursi",
+        "images": [
+          "/assets/madinah.jpg",
+          "/assets/makkah.jpg"
+        ]
+      }
+    ]
+  }
 }

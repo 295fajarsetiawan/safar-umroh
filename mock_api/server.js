@@ -5,19 +5,49 @@ const fs = require('fs');
 const path = require('path');
 const { URL } = require('url');
 const { createInitialData } = require('./data/seed');
+const {
+  buildEnvelope,
+  buildErrorEnvelope,
+  paginateArray,
+  toProgramSummary,
+  getDocsForProgram,
+  getChecklistForProgram,
+  getPaymentOverview,
+  getLiveSession,
+  getSosStatus,
+  buildIdCard,
+  buildJourneyDetail,
+  buildTransactionSummary,
+  buildMutowifDashboard
+} = require('./helpers/response');
 
 const PORT = Number(process.env.PORT || 4010);
 const HOST = process.env.HOST || '127.0.0.1';
 const db = createInitialData();
 
-function sendJson(res, status, data) {
+function sendJson(res, status, payload) {
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type,Authorization'
   });
-  res.end(JSON.stringify(data));
+  res.end(JSON.stringify(payload));
+}
+
+function sendSuccess(res, status, message, data, pagination = undefined) {
+  return sendJson(res, status, buildEnvelope(message, data, pagination));
+}
+
+function sendList(res, message, items, searchParams) {
+  const page = Number(searchParams.get('page') || 1);
+  const perPage = Number(searchParams.get('per_page') || searchParams.get('perPage') || 20);
+  const { items: paged, pagination } = paginateArray(items, page, perPage);
+  return sendSuccess(res, 200, message, paged, pagination);
+}
+
+function sendError(res, status, message, error = null) {
+  return sendJson(res, status, buildErrorEnvelope(message, error));
 }
 
 function sendText(res, status, contentType, body) {
@@ -31,7 +61,13 @@ function sendText(res, status, contentType, body) {
 function readJsonBody(req) {
   return new Promise((resolve, reject) => {
     let raw = '';
-    req.on('data', (chunk) => { raw += chunk; });
+    req.on('data', (chunk) => {
+      raw += chunk;
+      if (raw.length > 1024 * 1024) {
+        reject(new Error('Request body exceeds 1MB limit'));
+        req.destroy();
+      }
+    });
     req.on('end', () => {
       if (!raw.trim()) return resolve({});
       try { resolve(JSON.parse(raw)); }
@@ -39,116 +75,6 @@ function readJsonBody(req) {
     });
     req.on('error', reject);
   });
-}
-
-function toProgramSummary(p) {
-  return {
-    id: p.id,
-    travelId: p.travelId,
-    type: p.type,
-    name: p.name,
-    departureDate: p.departureDate,
-    departureLabel: p.departureLabel,
-    durationDays: p.durationDays,
-    priceAmount: p.priceAmount,
-    slotsRemaining: p.slotsRemaining,
-    slotsLabel: p.slotsLabel,
-    images: p.images
-  };
-}
-
-function getDocsForProgram(programId) {
-  if (!db.docsByProgram[programId]) {
-    db.docsByProgram[programId] = db.docsByProgram[1].map((d) => ({
-      ...d,
-      status: d.selfUpload ? 'pending' : 'processing'
-    }));
-  }
-  return db.docsByProgram[programId];
-}
-
-function getChecklistForProgram(programId) {
-  const travelList = db.travelChecklists[programId] || [
-    { id: `trv-${programId}-1`, label: 'Bukti ikut manasik program', source: 'Travel', completed: false },
-    { id: `trv-${programId}-2`, label: 'Salinan paspor untuk travel', source: 'Travel', completed: false }
-  ];
-  db.travelChecklists[programId] = travelList;
-  return [...db.generalChecklist, ...travelList];
-}
-
-function getPaymentOverview(programId) {
-  const program = db.programs.find((p) => p.id === programId);
-  const history = db.paymentsByProgram[programId] || [];
-  const promoCode = db.appliedPromoByProgram[programId];
-  const promo = db.promos.find((x) => x.code === promoCode && x.programId === programId && x.active);
-  const discountAmount = promo ? promo.discountAmount : 0;
-  const totalAmount = program ? program.priceAmount : 0;
-  const paidAmount = history.reduce((sum, item) => sum + item.amount, 0);
-  const dueAmount = Math.max(0, totalAmount - discountAmount - paidAmount);
-  return { programId, totalAmount, discountAmount, paidAmount, dueAmount, history };
-}
-
-function getReadiness(programId) {
-  const docs = getDocsForProgram(programId);
-  const docsDone = docs.filter((d) => d.status === 'uploaded' || d.status === 'verified').length;
-  const checklist = getChecklistForProgram(programId);
-  const checklistDone = checklist.filter((c) => c.completed).length;
-  const payment = getPaymentOverview(programId);
-  const netCost = Math.max(0, payment.totalAmount - payment.discountAmount);
-  const paymentRatio = netCost > 0 ? Math.min(1, Number((payment.paidAmount / netCost).toFixed(2))) : 1;
-  const overallPercent = Math.round(
-    ((docsDone / docs.length) * 0.35 + (checklistDone / checklist.length) * 0.35 + paymentRatio * 0.30) * 100
-  );
-  return {
-    overallPercent,
-    docsDone,
-    docsTotal: docs.length,
-    checklistDone,
-    checklistTotal: checklist.length,
-    paymentRatio
-  };
-}
-
-function getLiveSession(programId) {
-  if (!db.liveSessions[programId]) {
-    const program = db.programs.find((p) => p.id === programId);
-    db.liveSessions[programId] = {
-      programId,
-      isOpen: false,
-      roomCode: `LIVE-SFR-${programId}`,
-      hostName: program ? program.mutowif.name : 'Mutowif Safar',
-      updatedAt: new Date().toISOString()
-    };
-  }
-  return db.liveSessions[programId];
-}
-
-function getSosStatus(programId) {
-  const program = db.programs.find((p) => p.id === programId);
-  const saved = db.sosByProgram[programId] || { active: false, updatedAt: null };
-  return {
-    programId,
-    active: saved.active,
-    meetingPoint: program ? program.logistics.meetingPoint : 'Lobi Utama Hotel',
-    updatedAt: saved.updatedAt
-  };
-}
-
-function buildJourneyDetail(programId) {
-  const program = db.programs.find((p) => p.id === programId);
-  if (!program) return null;
-  const travel = db.travels.find((t) => t.id === program.travelId) || db.travels[0];
-  return {
-    program: toProgramSummary(program),
-    travel,
-    mutowif: program.mutowif,
-    logistics: program.logistics,
-    readiness: getReadiness(programId),
-    announcement: db.announcement,
-    paymentSummary: getPaymentOverview(programId),
-    liveSession: getLiveSession(programId),
-    sosStatus: getSosStatus(programId)
-  };
 }
 
 function renderSwaggerHtml() {
@@ -169,36 +95,30 @@ function renderSwaggerHtml() {
 </html>`;
 }
 
-async function handleRequest(req, res) {
-  if (req.method === 'OPTIONS') return sendText(res, 204, 'text/plain', '');
-  const parsed = new URL(req.url, `http://${HOST}:${PORT}`);
-  const pathname = parsed.pathname;
-  const method = req.method;
-
+function handleStaticDocs(method, pathname, res) {
   if (method === 'GET' && pathname === '/docs') {
-    return sendText(res, 200, 'text/html; charset=utf-8', renderSwaggerHtml());
+    sendText(res, 200, 'text/html; charset=utf-8', renderSwaggerHtml());
+    return true;
   }
   if (method === 'GET' && pathname === '/openapi.json') {
-    return sendText(res, 200, 'application/json; charset=utf-8', fs.readFileSync(path.join(__dirname, 'openapi.json'), 'utf8'));
+    sendText(res, 200, 'application/json; charset=utf-8', fs.readFileSync(path.join(__dirname, 'openapi.json'), 'utf8'));
+    return true;
   }
   if (method === 'GET' && pathname === '/openapi.yaml') {
-    return sendText(res, 200, 'application/yaml; charset=utf-8', fs.readFileSync(path.join(__dirname, 'openapi.yaml'), 'utf8'));
+    sendText(res, 200, 'application/yaml; charset=utf-8', fs.readFileSync(path.join(__dirname, 'openapi.yaml'), 'utf8'));
+    return true;
   }
+  return false;
+}
 
-  let body = {};
-  if (['POST', 'PUT', 'PATCH'].includes(method)) {
-    try { body = await readJsonBody(req); }
-    catch (_) { return sendJson(res, 400, { error: 'Invalid JSON body' }); }
-  }
-
-  // Auth
+function handleAuth(method, pathname, params, body, res) {
   if (method === 'POST' && pathname === '/api/v1/auth/login') {
     const role = body.role === 'mutowif' ? 'mutowif' : 'jamaah';
-    return sendJson(res, 200, {
+    return sendSuccess(res, 200, 'Berhasil masuk', {
       accessToken: `mock-access-token-${role}`,
       refreshToken: `mock-refresh-token-${role}`,
       user: db.users[role]
-    });
+    }), true;
   }
   if (method === 'POST' && pathname === '/api/v1/auth/register') {
     db.users.jamaah = {
@@ -207,15 +127,25 @@ async function handleRequest(req, res) {
       email: body.email || db.users.jamaah.email,
       phone: body.phone || db.users.jamaah.phone
     };
-    return sendJson(res, 201, {
+    return sendSuccess(res, 201, 'Akun berhasil dibuat', {
       accessToken: 'mock-access-token-jamaah',
       refreshToken: 'mock-refresh-token-jamaah',
       user: db.users.jamaah
-    });
+    }), true;
+  }
+  if (method === 'POST' && pathname === '/api/v1/auth/refresh') {
+    const role = String(body.refreshToken || '').includes('mutowif') ? 'mutowif' : 'jamaah';
+    return sendSuccess(res, 200, 'Token diperbarui', {
+      accessToken: `mock-access-token-${role}-${Date.now()}`,
+      refreshToken: `mock-refresh-token-${role}`
+    }), true;
+  }
+  if (method === 'POST' && pathname === '/api/v1/auth/logout') {
+    return sendSuccess(res, 200, 'Berhasil keluar', { loggedOut: true }), true;
   }
   if (method === 'GET' && pathname === '/api/v1/auth/me') {
-    const role = parsed.searchParams.get('role') === 'mutowif' ? 'mutowif' : 'jamaah';
-    return sendJson(res, 200, db.users[role]);
+    const role = params.get('role') === 'mutowif' ? 'mutowif' : 'jamaah';
+    return sendSuccess(res, 200, 'Profil pengguna', db.users[role]), true;
   }
   if (method === 'PUT' && pathname === '/api/v1/auth/me') {
     const role = body.role === 'mutowif' ? 'mutowif' : 'jamaah';
@@ -225,44 +155,64 @@ async function handleRequest(req, res) {
       email: body.email || db.users[role].email,
       phone: body.phone || db.users[role].phone
     };
-    return sendJson(res, 200, db.users[role]);
+    return sendSuccess(res, 200, 'Profil diperbarui', db.users[role]), true;
   }
+  return false;
+}
 
-  // Content
-  if (method === 'GET' && pathname === '/api/v1/home/banners') return sendJson(res, 200, db.banners);
-  if (method === 'GET' && pathname === '/api/v1/promos') return sendJson(res, 200, db.promos);
+function handleCatalogAndContent(method, pathname, params, res) {
+  if (method === 'GET' && pathname === '/api/v1/home/banners') {
+    return sendList(res, 'Daftar banner beranda', db.banners, params), true;
+  }
+  if (method === 'GET' && pathname === '/api/v1/home/flash-sale') {
+    const items = db.flashSaleItems.map((item) => {
+      const p = db.programs.find((x) => x.id === item.programId);
+      return p ? { ...item, program: toProgramSummary(p) } : null;
+    }).filter(Boolean);
+    return sendList(res, 'Daftar program flash sale', items, params), true;
+  }
+  if (method === 'GET' && pathname === '/api/v1/promos') {
+    return sendList(res, 'Daftar promo aktif', db.promos, params), true;
+  }
   if (method === 'GET' && pathname === '/api/v1/articles') {
-    const kind = parsed.searchParams.get('kind');
-    return sendJson(res, 200, kind ? db.articles.filter((a) => a.kind === kind) : db.articles);
+    const kind = params.get('kind');
+    const items = kind ? db.articles.filter((a) => a.kind === kind) : db.articles;
+    return sendList(res, 'Daftar artikel', items, params), true;
   }
-  if (method === 'GET' && pathname === '/api/v1/announcements/latest') return sendJson(res, 200, db.announcement);
-
-  // Travels
-  if (method === 'GET' && pathname === '/api/v1/travels') return sendJson(res, 200, db.travels);
+  if (method === 'GET' && pathname === '/api/v1/announcements/latest') {
+    return sendSuccess(res, 200, 'Pengumuman terbaru', db.announcement), true;
+  }
+  if (method === 'GET' && pathname === '/api/v1/travels') {
+    return sendList(res, 'Daftar travel penyelenggara', db.travels, params), true;
+  }
   const travelMatch = pathname.match(/^\/api\/v1\/travels\/([^/]+)$/);
   if (method === 'GET' && travelMatch) {
     const travel = db.travels.find((t) => t.id === travelMatch[1]);
-    if (!travel) return sendJson(res, 404, { error: 'Travel not found' });
+    if (!travel) return sendError(res, 404, 'Travel tidak ditemukan', 'Travel not found'), true;
     const programs = db.programs.filter((p) => p.travelId === travel.id).map(toProgramSummary);
-    return sendJson(res, 200, { travel, programs });
+    return sendSuccess(res, 200, 'Detail travel', { travel, programs }), true;
   }
-
-  // Programs
   if (method === 'GET' && pathname === '/api/v1/programs') {
-    const type = parsed.searchParams.get('type');
-    const travelId = parsed.searchParams.get('travelId');
+    const type = params.get('type');
+    const travelId = params.get('travelId');
     let list = db.programs;
     if (type) list = list.filter((p) => p.type === type);
     if (travelId) list = list.filter((p) => p.travelId === travelId);
-    return sendJson(res, 200, list.map(toProgramSummary));
+    return sendList(res, 'Daftar program', list.map(toProgramSummary), params), true;
+  }
+  const reviewMatch = pathname.match(/^\/api\/v1\/programs\/(\d+)\/reviews$/);
+  if (method === 'GET' && reviewMatch) {
+    const programId = Number(reviewMatch[1]);
+    const list = db.reviewsByProgram[programId] || db.reviewsByProgram[1] || [];
+    return sendList(res, 'Ulasan alumni program', list, params), true;
   }
   const programMatch = pathname.match(/^\/api\/v1\/programs\/(\d+)$/);
   if (method === 'GET' && programMatch) {
     const program = db.programs.find((p) => p.id === Number(programMatch[1]));
-    if (!program) return sendJson(res, 404, { error: 'Program not found' });
+    if (!program) return sendError(res, 404, 'Program tidak ditemukan', 'Program not found'), true;
     const travel = db.travels.find((t) => t.id === program.travelId) || db.travels[0];
     const isEnrolled = db.enrolledProgramIds.includes(program.id);
-    return sendJson(res, 200, {
+    return sendSuccess(res, 200, 'Detail program', {
       ...toProgramSummary(program),
       description: program.description,
       facilities: program.facilities,
@@ -271,10 +221,12 @@ async function handleRequest(req, res) {
       logistics: program.logistics,
       jamaahFeatures: db.jamaahFeatures.map((f) => ({ ...f, unlocked: isEnrolled })),
       isEnrolled
-    });
+    }), true;
   }
+  return false;
+}
 
-  // Journeys
+function handleJourneysAndPayments(method, pathname, params, body, res) {
   if (method === 'GET' && pathname === '/api/v1/journeys') {
     const list = db.enrolledProgramIds.map((id) => {
       const p = db.programs.find((x) => x.id === id);
@@ -287,98 +239,90 @@ async function handleRequest(req, res) {
         imageUrl: p.images[0],
         travelName: t.name,
         mutowifName: p.mutowif.name,
-        readinessPercent: getReadiness(p.id).overallPercent
+        readinessPercent: buildJourneyDetail(db, p.id).readiness.overallPercent
       };
     });
-    return sendJson(res, 200, list);
+    return sendList(res, 'Daftar perjalanan saya', list, params), true;
   }
   if (method === 'POST' && pathname === '/api/v1/journeys/enroll') {
     const programId = Number(body.programId);
     const program = db.programs.find((p) => p.id === programId);
-    if (!program) return sendJson(res, 404, { error: 'Program not found' });
+    if (!program) return sendError(res, 404, 'Program tidak ditemukan', 'Program not found'), true;
     if (!db.enrolledProgramIds.includes(programId)) db.enrolledProgramIds.push(programId);
     if (body.promoCode) db.appliedPromoByProgram[programId] = body.promoCode;
-    return sendJson(res, 201, buildJourneyDetail(programId));
+    return sendSuccess(res, 201, 'Berhasil mengikuti program', buildJourneyDetail(db, programId)), true;
   }
-
   const journeyMatch = pathname.match(/^\/api\/v1\/journeys\/(\d+)$/);
   if (method === 'GET' && journeyMatch) {
-    const detail = buildJourneyDetail(Number(journeyMatch[1]));
-    return detail ? sendJson(res, 200, detail) : sendJson(res, 404, { error: 'Journey not found' });
+    const detail = buildJourneyDetail(db, Number(journeyMatch[1]));
+    return detail
+      ? sendSuccess(res, 200, 'Detail perjalanan', detail)
+      : sendError(res, 404, 'Perjalanan tidak ditemukan', 'Journey not found'), true;
   }
-
   const idCardMatch = pathname.match(/^\/api\/v1\/journeys\/(\d+)\/id-card$/);
   if (method === 'GET' && idCardMatch) {
-    const programId = Number(idCardMatch[1]);
-    const p = db.programs.find((x) => x.id === programId);
-    if (!p) return sendJson(res, 404, { error: 'Program not found' });
-    const travel = db.travels.find((t) => t.id === p.travelId) || db.travels[0];
-    const jamaahCode = `SFR-2027-0${p.id}4`;
-    return sendJson(res, 200, {
-      jamaahCode,
-      jamaahName: db.users.jamaah.name,
-      programName: p.name,
-      programType: p.type,
-      departureLabel: p.departureLabel,
-      kloter: p.logistics.kloter,
-      bus: p.logistics.bus,
-      mutowifName: p.mutowif.name,
-      hotelMakkah: p.logistics.hotelMakkah,
-      hotelMadinah: p.logistics.hotelMadinah,
-      travelName: travel.name,
-      emergencyPhone: travel.phone,
-      meetingPoint: p.logistics.meetingPoint,
-      qrPayload: `goumroh://jamaah/${jamaahCode}?kloter=${encodeURIComponent(p.logistics.kloter)}`
-    });
+    const card = buildIdCard(db, Number(idCardMatch[1]));
+    return card
+      ? sendSuccess(res, 200, 'Kartu jamaah digital', card)
+      : sendError(res, 404, 'Program tidak ditemukan', 'Program not found'), true;
   }
-
   const docsMatch = pathname.match(/^\/api\/v1\/journeys\/(\d+)\/docs$/);
-  if (method === 'GET' && docsMatch) return sendJson(res, 200, getDocsForProgram(Number(docsMatch[1])));
-
+  if (method === 'GET' && docsMatch) {
+    return sendList(res, 'Daftar dokumen perjalanan', getDocsForProgram(db, Number(docsMatch[1])), params), true;
+  }
+  const docUploadMatch = pathname.match(/^\/api\/v1\/journeys\/(\d+)\/docs\/([^/]+)\/upload$/);
+  if (method === 'POST' && docUploadMatch) {
+    const docs = getDocsForProgram(db, Number(docUploadMatch[1]));
+    const doc = docs.find((d) => d.key === docUploadMatch[2]);
+    if (!doc) return sendError(res, 404, 'Dokumen tidak ditemukan', 'Document not found'), true;
+    doc.status = 'uploaded';
+    return sendSuccess(res, 200, 'Dokumen berhasil diunggah (simulasi)', doc), true;
+  }
   const docPatchMatch = pathname.match(/^\/api\/v1\/journeys\/(\d+)\/docs\/([^/]+)$/);
   if (method === 'PATCH' && docPatchMatch) {
-    const docs = getDocsForProgram(Number(docPatchMatch[1]));
+    const docs = getDocsForProgram(db, Number(docPatchMatch[1]));
     const doc = docs.find((d) => d.key === docPatchMatch[2]);
-    if (!doc) return sendJson(res, 404, { error: 'Document not found' });
+    if (!doc) return sendError(res, 404, 'Dokumen tidak ditemukan', 'Document not found'), true;
     doc.status = body.uploaded ? 'uploaded' : 'pending';
-    return sendJson(res, 200, doc);
+    return sendSuccess(res, 200, 'Status dokumen diperbarui', doc), true;
   }
-
   const logisticsMatch = pathname.match(/^\/api\/v1\/journeys\/(\d+)\/logistics$/);
   if (method === 'GET' && logisticsMatch) {
     const p = db.programs.find((x) => x.id === Number(logisticsMatch[1]));
-    return p ? sendJson(res, 200, p.logistics) : sendJson(res, 404, { error: 'Program not found' });
+    return p
+      ? sendSuccess(res, 200, 'Informasi penerbangan & hotel', p.logistics)
+      : sendError(res, 404, 'Program tidak ditemukan', 'Program not found'), true;
   }
-
   const checklistMatch = pathname.match(/^\/api\/v1\/journeys\/(\d+)\/checklist$/);
-  if (method === 'GET' && checklistMatch) return sendJson(res, 200, getChecklistForProgram(Number(checklistMatch[1])));
-
+  if (method === 'GET' && checklistMatch) {
+    return sendList(res, 'Checklist persiapan', getChecklistForProgram(db, Number(checklistMatch[1])), params), true;
+  }
   const checklistPatchMatch = pathname.match(/^\/api\/v1\/journeys\/(\d+)\/checklist\/([^/]+)$/);
   if (method === 'PATCH' && checklistPatchMatch) {
-    const items = getChecklistForProgram(Number(checklistPatchMatch[1]));
+    const items = getChecklistForProgram(db, Number(checklistPatchMatch[1]));
     const item = items.find((x) => x.id === checklistPatchMatch[2]);
-    if (!item) return sendJson(res, 404, { error: 'Checklist item not found' });
+    if (!item) return sendError(res, 404, 'Item checklist tidak ditemukan', 'Checklist item not found'), true;
     item.completed = !!body.completed;
-    return sendJson(res, 200, item);
+    return sendSuccess(res, 200, 'Checklist diperbarui', item), true;
   }
-
   const rundownMatch = pathname.match(/^\/api\/v1\/journeys\/(\d+)\/rundown$/);
   if (method === 'GET' && rundownMatch) {
     const programId = Number(rundownMatch[1]);
-    return sendJson(res, 200, db.rundownsByProgram[programId] || db.rundownsByProgram[1]);
+    return sendList(res, 'Rundown perjalanan', db.rundownsByProgram[programId] || db.rundownsByProgram[1], params), true;
   }
-
   const sosMatch = pathname.match(/^\/api\/v1\/journeys\/(\d+)\/sos$/);
   if (method === 'POST' && sosMatch) {
     const programId = Number(sosMatch[1]);
     db.sosByProgram[programId] = { active: !!body.active, updatedAt: new Date().toISOString() };
-    return sendJson(res, 200, getSosStatus(programId));
+    return sendSuccess(res, 200, body.active ? 'Sinyal bantuan dikirim' : 'Status bantuan ditutup', getSosStatus(db, programId)), true;
   }
-
-  // Payments
-  if (method === 'GET' && pathname === '/api/v1/payments/banks') return sendJson(res, 200, db.banks);
+  if (method === 'GET' && pathname === '/api/v1/payments/banks') {
+    return sendList(res, 'Daftar bank pembayaran', db.banks, params), true;
+  }
   const payMatch = pathname.match(/^\/api\/v1\/journeys\/(\d+)\/payments$/);
-  if (method === 'GET' && payMatch) return sendJson(res, 200, getPaymentOverview(Number(payMatch[1])));
+  if (method === 'GET' && payMatch) {
+    return sendSuccess(res, 200, 'Ringkasan pembayaran', getPaymentOverview(db, Number(payMatch[1]))), true;
+  }
   if (method === 'POST' && payMatch) {
     const programId = Number(payMatch[1]);
     const record = {
@@ -393,16 +337,15 @@ async function handleRequest(req, res) {
     };
     if (!db.paymentsByProgram[programId]) db.paymentsByProgram[programId] = [];
     db.paymentsByProgram[programId].push(record);
-    return sendJson(res, 201, record);
+    return sendSuccess(res, 201, 'Pembayaran tercatat', record), true;
   }
+  return false;
+}
 
-  // Finance
+function handleFinanceAndWorship(method, pathname, params, body, res) {
   if (method === 'GET' && pathname === '/api/v1/finance/transactions') {
-    const scope = parsed.searchParams.get('scope') === 'mutowif' ? 'mutowif' : 'jamaah';
-    const list = db.transactions[scope];
-    const totalIn = list.filter((x) => x.kind === 'in').reduce((s, x) => s + x.amount, 0);
-    const totalOut = list.filter((x) => x.kind === 'out').reduce((s, x) => s + x.amount, 0);
-    return sendJson(res, 200, { scope, balance: totalIn - totalOut, totalIn, totalOut, transactions: list });
+    const scope = params.get('scope') === 'mutowif' ? 'mutowif' : 'jamaah';
+    return sendSuccess(res, 200, 'Ringkasan transaksi', buildTransactionSummary(db, scope)), true;
   }
   if (method === 'POST' && pathname === '/api/v1/finance/transactions') {
     const scope = body.scope === 'mutowif' ? 'mutowif' : 'jamaah';
@@ -416,9 +359,37 @@ async function handleRequest(req, res) {
       source: body.source || 'Manual'
     };
     db.transactions[scope].push(entry);
-    return sendJson(res, 201, entry);
+    return sendSuccess(res, 201, 'Transaksi tersimpan', entry), true;
   }
-  if (method === 'GET' && pathname === '/api/v1/finance/savings') return sendJson(res, 200, db.savings);
+  const txDeleteMatch = pathname.match(/^\/api\/v1\/finance\/transactions\/([^/]+)$/);
+  if (method === 'DELETE' && txDeleteMatch) {
+    const id = txDeleteMatch[1];
+    for (const scope of ['jamaah', 'mutowif']) {
+      const idx = db.transactions[scope].findIndex((t) => t.id === id);
+      if (idx >= 0) {
+        const [removed] = db.transactions[scope].splice(idx, 1);
+        return sendSuccess(res, 200, 'Transaksi dihapus', removed), true;
+      }
+    }
+    return sendError(res, 404, 'Transaksi tidak ditemukan', 'Transaction not found'), true;
+  }
+  if (method === 'POST' && pathname === '/api/v1/finance/receipts/scan') {
+    const scope = body.scope === 'mutowif' ? 'mutowif' : 'jamaah';
+    const entry = {
+      id: `trx-ocr-${Date.now()}`,
+      scope,
+      kind: 'out',
+      title: body.title || (scope === 'mutowif' ? 'Pengeluaran dari foto struk' : 'Belanja dari foto struk'),
+      amount: 45000,
+      date: new Date().toISOString().slice(0, 10),
+      source: 'Foto struk · simulasi'
+    };
+    db.transactions[scope].push(entry);
+    return sendSuccess(res, 201, 'Struk dipindai (simulasi)', entry), true;
+  }
+  if (method === 'GET' && pathname === '/api/v1/finance/savings') {
+    return sendList(res, 'Daftar target tabungan', db.savings, params), true;
+  }
   if (method === 'POST' && pathname === '/api/v1/finance/savings') {
     const goal = {
       id: `sav-${Date.now()}`,
@@ -427,63 +398,99 @@ async function handleRequest(req, res) {
       currentAmount: Number(body.initialAmount || 0)
     };
     db.savings.push(goal);
-    return sendJson(res, 201, goal);
+    return sendSuccess(res, 201, 'Target tabungan dibuat', goal), true;
   }
+  const topupMatch = pathname.match(/^\/api\/v1\/finance\/savings\/([^/]+)\/topup$/);
+  if (method === 'POST' && topupMatch) {
+    const goal = db.savings.find((s) => s.id === topupMatch[1]);
+    if (!goal) return sendError(res, 404, 'Target tabungan tidak ditemukan', 'Saving goal not found'), true;
+    goal.currentAmount += Math.max(0, Number(body.amount || 0));
+    return sendSuccess(res, 200, 'Tabungan ditambahkan', goal), true;
+  }
+  if (method === 'GET' && pathname === '/api/v1/worship/guides') {
+    return sendList(res, 'Panduan tuntunan umroh', db.worshipGuides, params), true;
+  }
+  if (method === 'GET' && pathname === '/api/v1/worship/prayers') {
+    return sendList(res, 'Kumpulan doa pilihan', db.prayers, params), true;
+  }
+  return false;
+}
 
-  // Worship
-  if (method === 'GET' && pathname === '/api/v1/worship/guides') return sendJson(res, 200, db.worshipGuides);
-  if (method === 'GET' && pathname === '/api/v1/worship/prayers') return sendJson(res, 200, db.prayers);
-
-  // Mutowif
+function handleMutowifAndLive(method, pathname, params, body, res) {
   if (method === 'GET' && pathname === '/api/v1/mutowif/dashboard') {
-    const assigned = db.programs.filter((p) => p.mutowif.name === db.users.mutowif.name);
-    const members = db.groupMembers[1] || [];
-    const incompleteMembersCount = members.filter((m) => Object.values(m.docs).some((ok) => !ok)).length;
-    const pendingTasksCount = db.mutowifTasks.filter((t) => !t.completed).length;
-    return sendJson(res, 200, {
-      mutowif: db.users.mutowif,
-      nextProgram: assigned[0] ? toProgramSummary(assigned[0]) : null,
-      assignedCount: assigned.length,
-      incompleteMembersCount,
-      pendingTasksCount,
-      announcement: db.announcement
-    });
+    return sendSuccess(res, 200, 'Dashboard Mutowif', buildMutowifDashboard(db)), true;
   }
   if (method === 'GET' && pathname === '/api/v1/mutowif/schedules') {
     const assigned = db.programs.filter((p) => p.mutowif.name === db.users.mutowif.name).map(toProgramSummary);
-    return sendJson(res, 200, assigned);
+    return sendList(res, 'Jadwal penugasan Mutowif', assigned, params), true;
   }
   const membersMatch = pathname.match(/^\/api\/v1\/mutowif\/groups\/(\d+)\/members$/);
   if (method === 'GET' && membersMatch) {
-    return sendJson(res, 200, db.groupMembers[Number(membersMatch[1])] || db.groupMembers[1]);
+    const members = db.groupMembers[Number(membersMatch[1])] || db.groupMembers[1] || [];
+    return sendList(res, 'Daftar jamaah rombongan', members, params), true;
   }
-  if (method === 'GET' && pathname === '/api/v1/mutowif/tasks') return sendJson(res, 200, db.mutowifTasks);
+  const memberDocsMatch = pathname.match(/^\/api\/v1\/mutowif\/groups\/(\d+)\/members\/([^/]+)\/docs$/);
+  if (method === 'PATCH' && memberDocsMatch) {
+    const members = db.groupMembers[Number(memberDocsMatch[1])] || db.groupMembers[1] || [];
+    const member = members.find((m) => m.id === memberDocsMatch[2]);
+    if (!member) return sendError(res, 404, 'Jamaah tidak ditemukan', 'Member not found'), true;
+    if (body.docs && typeof body.docs === 'object') {
+      member.docs = { ...member.docs, ...body.docs };
+    }
+    return sendSuccess(res, 200, 'Status dokumen jamaah diperbarui', member), true;
+  }
+  if (method === 'GET' && pathname === '/api/v1/mutowif/tasks') {
+    return sendList(res, 'Daftar tugas Mutowif', db.mutowifTasks, params), true;
+  }
   const taskPatchMatch = pathname.match(/^\/api\/v1\/mutowif\/tasks\/([^/]+)$/);
   if (method === 'PATCH' && taskPatchMatch) {
     const task = db.mutowifTasks.find((t) => t.id === taskPatchMatch[1]);
-    if (!task) return sendJson(res, 404, { error: 'Task not found' });
+    if (!task) return sendError(res, 404, 'Tugas tidak ditemukan', 'Task not found'), true;
     task.completed = !!body.completed;
-    return sendJson(res, 200, task);
+    return sendSuccess(res, 200, 'Status tugas diperbarui', task), true;
   }
-
-  // Live Session
   const liveMatch = pathname.match(/^\/api\/v1\/live-sessions\/(\d+)$/);
-  if (method === 'GET' && liveMatch) return sendJson(res, 200, getLiveSession(Number(liveMatch[1])));
+  if (method === 'GET' && liveMatch) {
+    return sendSuccess(res, 200, 'Status sesi live', getLiveSession(db, Number(liveMatch[1]))), true;
+  }
   const liveActionMatch = pathname.match(/^\/api\/v1\/live-sessions\/(\d+)\/(start|stop)$/);
   if (method === 'POST' && liveActionMatch) {
-    const session = getLiveSession(Number(liveActionMatch[1]));
+    const session = getLiveSession(db, Number(liveActionMatch[1]));
     session.isOpen = liveActionMatch[2] === 'start';
     session.updatedAt = new Date().toISOString();
-    return sendJson(res, 200, session);
+    return sendSuccess(res, 200, session.isOpen ? 'Sesi live dibuka' : 'Sesi live ditutup', session), true;
+  }
+  return false;
+}
+
+async function handleRequest(req, res) {
+  if (req.method === 'OPTIONS') return sendText(res, 204, 'text/plain', '');
+  const parsed = new URL(req.url, `http://${HOST}:${PORT}`);
+  const { pathname, searchParams } = parsed;
+  const method = req.method;
+
+  if (handleStaticDocs(method, pathname, res)) return;
+
+  let body = {};
+  if (['POST', 'PUT', 'PATCH'].includes(method)) {
+    try { body = await readJsonBody(req); }
+    catch (_) { return sendError(res, 400, 'Body JSON tidak valid', 'Invalid JSON body'); }
   }
 
-  return sendJson(res, 404, { error: 'Endpoint not found', path: pathname });
+  if (handleAuth(method, pathname, searchParams, body, res)) return;
+  if (handleCatalogAndContent(method, pathname, searchParams, res)) return;
+  if (handleJourneysAndPayments(method, pathname, searchParams, body, res)) return;
+  if (handleFinanceAndWorship(method, pathname, searchParams, body, res)) return;
+  if (handleMutowifAndLive(method, pathname, searchParams, body, res)) return;
+
+  return sendError(res, 404, 'Endpoint tidak ditemukan', `Not found: ${pathname}`);
 }
 
 function startServer(port = PORT, host = HOST) {
   const server = http.createServer((req, res) => {
     handleRequest(req, res).catch((err) => {
-      sendJson(res, 500, { error: 'Internal server error', message: err.message });
+      console.error('[MockAPI Error]', err);
+      sendError(res, 500, 'Terjadi kesalahan internal server', 'Internal server error');
     });
   });
   return server.listen(port, host);
@@ -491,7 +498,7 @@ function startServer(port = PORT, host = HOST) {
 
 if (require.main === module) {
   startServer(PORT, HOST);
-  console.log(`Go Umroh Mock API running at http://${HOST}:${PORT}`);
+  console.log(`Go Umroh Mock API (Envelope Mode) running at http://${HOST}:${PORT}`);
   console.log(`Swagger UI  : http://${HOST}:${PORT}/docs`);
   console.log(`OpenAPI JSON: http://${HOST}:${PORT}/openapi.json`);
   console.log(`OpenAPI YAML: http://${HOST}:${PORT}/openapi.yaml`);

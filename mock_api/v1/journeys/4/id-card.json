@@ -1,16 +1,20 @@
 {
-  "jamaahCode": "SFR-2027-044",
-  "jamaahName": "Jamaah Safar",
-  "programName": "Umroh Tema Kurban",
-  "programType": "Umroh",
-  "departureLabel": "20 Jun 2027",
-  "kloter": "Kloter SFR-KRB-02",
-  "bus": "Bus 03 · Rombongan Kurban",
-  "mutowifName": "Ustadz Ahmad Fadli",
-  "hotelMakkah": "Makkah Towers (★5)",
-  "hotelMadinah": "Dallah Taibah Hotel (★4)",
-  "travelName": "Safar Amanah Tour & Travel",
-  "emergencyPhone": "021-5550-1448",
-  "meetingPoint": "Lobi Hotel & Pintu Marwah",
-  "qrPayload": "goumroh://jamaah/SFR-2027-044?kloter=Kloter%20SFR-KRB-02"
+  "message": "Kartu jamaah digital",
+  "error": null,
+  "data": {
+    "jamaahCode": "SFR-2027-044",
+    "jamaahName": "Jamaah Safar",
+    "programName": "Umroh Tema Kurban",
+    "programType": "Umroh",
+    "departureLabel": "20 Jun 2027",
+    "kloter": "Kloter SFR-KRB-02",
+    "bus": "Bus 03 · Rombongan Kurban",
+    "mutowifName": "Ustadz Ahmad Fadli",
+    "hotelMakkah": "Makkah Towers (★5)",
+    "hotelMadinah": "Dallah Taibah Hotel (★4)",
+    "travelName": "Safar Amanah Tour & Travel",
+    "emergencyPhone": "021-5550-1448",
+    "meetingPoint": "Lobi Hotel & Pintu Marwah",
+    "qrPayload": "goumroh://jamaah/SFR-2027-044?kloter=Kloter%20SFR-KRB-02"
+  }
 }

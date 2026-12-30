@@ -201,8 +201,67 @@ function createInitialData() {
         roomType: 'Quad / 4 jamaah per kamar',
         meetingPoint: 'Lobi Hotel & Pintu Marwah'
       }
+    },
+    {
+      id: 5,
+      travelId: 'haramain',
+      type: 'Umroh',
+      name: 'Umroh Reguler Madinah',
+      departureDate: '2027-08-08',
+      departureLabel: '8 Agu 2027',
+      durationDays: 10,
+      priceAmount: 29900000,
+      slotsRemaining: 15,
+      slotsLabel: 'Sisa 15 kursi',
+      images: ['/assets/madinah.jpg', '/assets/makkah.jpg'],
+      description: 'Perjalanan Umroh Reguler dengan jadwal nyaman, mengawali ibadah di Madinah dan bimbingan Mutowif sepanjang perjalanan.',
+      facilities: [
+        'Tiket penerbangan PP & bagasi 25 kg',
+        'Hotel bintang 4 dekat Masjidil Haram & Nabawi',
+        'Transportasi bus AC & makan 3x sehari',
+        'Pendamping Mutowif & manasik'
+      ],
+      mutowif: { id: 'mtw-2', name: 'Ustadz Rafi Maulana', role: 'Mutowif pendamping', initial: 'RM' },
+      logistics: {
+        kloter: 'Kloter HPM-REG-06',
+        bus: 'Bus 02 · Reguler Madinah',
+        airline: 'Lion Air Direct',
+        flightOut: 'JT 110 · CGK → MED',
+        flightBack: 'JT 111 · JED → CGK',
+        baggage: '25 kg bagasi + 7 kg kabin',
+        hotelMakkah: 'Emaar Grand Hotel (★4)',
+        hotelMakkahDist: '±450 m ke Masjidil Haram',
+        hotelMadinah: 'Concorde Dar Al Khair (★4)',
+        hotelMadinahDist: '±200 m ke Masjid Nabawi',
+        roomType: 'Quad / 4 jamaah per kamar',
+        meetingPoint: 'Lobi Utama Hotel & Gate 25 Nabawi'
+      }
     }
   ];
+
+  const flashSaleItems = [
+    { programId: 1, theme: 'Tema Ramadan', badgeLabel: 'Hemat Rp 1 Jt' },
+    { programId: 4, theme: 'Tema Kurban', badgeLabel: 'Kuota Terbatas' },
+    { programId: 2, theme: 'Plus Turki', badgeLabel: 'Favorit Keluarga' }
+  ];
+
+  const defaultReviews = [
+    { id: 'rev-1', author: 'Rina A.', rating: 5, period: 'Alumni · 2026', comment: 'Informasi jadwal mudah diikuti dan pendampingan Mutowif sangat membantu persiapan.' },
+    { id: 'rev-2', author: 'Yusuf M.', rating: 5, period: 'Alumni · 2026', comment: 'Checklist, kartu jamaah digital, dan info hotel membuat perjalanan jauh lebih tenang.' }
+  ];
+
+  const reviewsByProgram = {
+    1: defaultReviews,
+    2: [
+      { id: 'rev-201', author: 'Dewi K.', rating: 5, period: 'Alumni · 2026', comment: 'Rute Istanbul dan Bursa sangat teratur, hotel dekat masjid.' },
+      ...defaultReviews.slice(1)
+    ],
+    3: defaultReviews,
+    4: defaultReviews,
+    5: [
+      { id: 'rev-501', author: 'Hendra P.', rating: 5, period: 'Alumni · 2026', comment: 'Cocok untuk jamaah pemula, jadwal ibadah santai dan terarah.' }
+    ]
+  };
 
   const jamaahFeatures = [
     { id: 'eid', icon: 'id_card', title: 'Kartu Jamaah Digital (E-ID)', description: 'Identitas kloter, nomor bus, hotel Makkah & Madinah, QR rombongan, dan kontak darurat.' },
@@ -266,6 +325,18 @@ function createInitialData() {
     2: [
       { id: 'trv-2-1', label: 'Bukti ikut manasik Plus Turki', source: 'Travel', completed: false },
       { id: 'trv-2-2', label: 'Dokumen tambahan rute Turki', source: 'Travel', completed: false }
+    ],
+    3: [
+      { id: 'trv-3-1', label: 'Bukti ikut manasik Haji', source: 'Travel', completed: false },
+      { id: 'trv-3-2', label: 'Form kesehatan dari travel', source: 'Travel', completed: false }
+    ],
+    4: [
+      { id: 'trv-4-1', label: 'Bukti ikut manasik tema Kurban', source: 'Travel', completed: false },
+      { id: 'trv-4-2', label: 'Ukuran seragam rombongan', source: 'Travel', completed: false }
+    ],
+    5: [
+      { id: 'trv-5-1', label: 'Bukti ikut manasik reguler', source: 'Travel', completed: false },
+      { id: 'trv-5-2', label: 'Salinan paspor untuk travel', source: 'Travel', completed: false }
     ]
   };
 
@@ -343,7 +414,7 @@ function createInitialData() {
   ];
 
   return {
-    users, travels, programs, jamaahFeatures, banners, promos, articles,
+    users, travels, programs, flashSaleItems, reviewsByProgram, jamaahFeatures, banners, promos, articles,
     announcement, banks, generalChecklist, travelChecklists, docsByProgram,
     rundownsByProgram, enrolledProgramIds, appliedPromoByProgram,
     paymentsByProgram, sosByProgram, liveSessions, transactions, savings,

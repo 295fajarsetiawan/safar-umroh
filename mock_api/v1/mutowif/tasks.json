@@ -1,20 +1,30 @@
-[
-  {
-    "id": "tsk-1",
-    "title": "Verifikasi kelengkapan paspor rombongan",
-    "dueLabel": "Hari ini",
-    "completed": false
-  },
-  {
-    "id": "tsk-2",
-    "title": "Konfirmasi jadwal briefing manasik",
-    "dueLabel": "Besok",
-    "completed": true
-  },
-  {
-    "id": "tsk-3",
-    "title": "Uji ruang live WebRTC sebelum keberangkatan",
-    "dueLabel": "H-3",
-    "completed": false
+{
+  "message": "Daftar tugas Mutowif",
+  "error": null,
+  "data": [
+    {
+      "id": "tsk-1",
+      "title": "Verifikasi kelengkapan paspor rombongan",
+      "dueLabel": "Hari ini",
+      "completed": false
+    },
+    {
+      "id": "tsk-2",
+      "title": "Konfirmasi jadwal briefing manasik",
+      "dueLabel": "Besok",
+      "completed": true
+    },
+    {
+      "id": "tsk-3",
+      "title": "Uji ruang live WebRTC sebelum keberangkatan",
+      "dueLabel": "H-3",
+      "completed": false
+    }
+  ],
+  "pagination": {
+    "current_page": 1,
+    "per_page": 20,
+    "total_items": 3,
+    "total_pages": 1
   }
-]
+}

@@ -1,26 +1,30 @@
 {
-  "scope": "jamaah",
-  "balance": 2150000,
-  "totalIn": 2500000,
-  "totalOut": 350000,
-  "transactions": [
-    {
-      "id": "trx-j-1",
-      "scope": "jamaah",
-      "kind": "in",
-      "title": "Setoran tabungan awal",
-      "amount": 2500000,
-      "date": "2026-12-10",
-      "source": "Manual"
-    },
-    {
-      "id": "trx-j-2",
-      "scope": "jamaah",
-      "kind": "out",
-      "title": "Perlengkapan ibadah",
-      "amount": 350000,
-      "date": "2026-12-12",
-      "source": "Manual"
-    }
-  ]
+  "message": "Ringkasan transaksi",
+  "error": null,
+  "data": {
+    "scope": "jamaah",
+    "balance": 2150000,
+    "totalIn": 2500000,
+    "totalOut": 350000,
+    "transactions": [
+      {
+        "id": "trx-j-1",
+        "scope": "jamaah",
+        "kind": "in",
+        "title": "Setoran tabungan awal",
+        "amount": 2500000,
+        "date": "2026-12-10",
+        "source": "Manual"
+      },
+      {
+        "id": "trx-j-2",
+        "scope": "jamaah",
+        "kind": "out",
+        "title": "Perlengkapan ibadah",
+        "amount": 350000,
+        "date": "2026-12-12",
+        "source": "Manual"
+      }
+    ]
+  }
 }

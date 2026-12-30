@@ -1,19 +1,23 @@
 {
-  "programId": 1,
-  "totalAmount": 34900000,
-  "discountAmount": 1000000,
-  "paidAmount": 8500000,
-  "dueAmount": 25400000,
-  "history": [
-    {
-      "id": "pay-101",
-      "programId": 1,
-      "amount": 8500000,
-      "plan": "cicilan",
-      "method": "Virtual Account",
-      "bankCode": "BSI",
-      "paidAt": "2026-12-20T09:15:00Z",
-      "status": "paid"
-    }
-  ]
+  "message": "Ringkasan pembayaran",
+  "error": null,
+  "data": {
+    "programId": 1,
+    "totalAmount": 34900000,
+    "discountAmount": 1000000,
+    "paidAmount": 8500000,
+    "dueAmount": 25400000,
+    "history": [
+      {
+        "id": "pay-101",
+        "programId": 1,
+        "amount": 8500000,
+        "plan": "cicilan",
+        "method": "Virtual Account",
+        "bankCode": "BSI",
+        "paidAt": "2026-12-20T09:15:00Z",
+        "status": "paid"
+      }
+    ]
+  }
 }

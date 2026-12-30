@@ -1,0 +1,19 @@
+{
+  "message": "Ulasan alumni program",
+  "error": null,
+  "data": [
+    {
+      "id": "rev-501",
+      "author": "Hendra P.",
+      "rating": 5,
+      "period": "Alumni · 2026",
+      "comment": "Cocok untuk jamaah pemula, jadwal ibadah santai dan terarah."
+    }
+  ],
+  "pagination": {
+    "current_page": 1,
+    "per_page": 20,
+    "total_items": 1,
+    "total_pages": 1
+  }
+}
